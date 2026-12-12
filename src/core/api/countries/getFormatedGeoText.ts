@@ -1,3 +1,3 @@
-export const getFormatedGeoText = (_latitude: number, _longitude: number): string => {
-  throw new Error('Not implemtented');
+export const getFormatedGeoText = (latitude: number, longitude: number): string => {
+  return `${Number(latitude).toFixed(6)}°, ${Number(longitude).toFixed(6)}°`;
 };
