@@ -1,3 +1,5 @@
-export const sleep = (_ms: number): Promise<void> => {
-  throw new Error('Not implemented');
+export const sleep = (ms: number): Promise<void> => {
+  return new Promise<void>((resolve) => {
+    setTimeout(resolve, ms);
+  });
 };
