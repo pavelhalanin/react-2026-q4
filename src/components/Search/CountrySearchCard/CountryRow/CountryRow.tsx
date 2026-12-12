@@ -5,6 +5,15 @@ interface CountriyRowDto {
   value: unknown;
 }
 
-export const CountryRow = (_props: CountriyRowDto): ReactNode => {
-  throw new Error('Not implemented');
+export const CountryRow = (props: CountriyRowDto): ReactNode => {
+  if (!props.value) {
+    return null;
+  }
+
+  return (
+    <tr>
+      <td>{props.title}:</td>
+      <td>{String(props.value)}</td>
+    </tr>
+  );
 };
