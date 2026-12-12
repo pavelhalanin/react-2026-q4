@@ -1,0 +1,8 @@
+.info_alert {
+  padding: 1rem;
+  border-radius: 0.375rem;
+
+  background-color: #032830;
+  border: 1px solid #087990;
+  color: #6edff6;
+}
