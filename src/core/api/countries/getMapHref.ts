@@ -1,3 +1,3 @@
-export const getMapHref = (_latitude: number, _longitude: number): string => {
-  throw new Error('Not implemented');
+export const getMapHref = (latitude: number, longitude: number): string => {
+  return `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}`;
 };
