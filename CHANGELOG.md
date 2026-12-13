@@ -7,3 +7,11 @@
 - **Decision & justification:** Chose `new FormData`, because on `<form onSubmit={onSubmit}>` I can get all form data that has a `name` parameter (`<input type="search" name="search" />`).
 - **Concepts explained:** `SubmitEvent` typing in React 19; `event.currentTarget` vs `event.target`; spreading props in JSX (`{...props}`); `key` for list items.
 - **TODO:** Check this choice against Feature 2 in `docs/TASK.md` (it states the search input should be controlled via `useState`); decide how to reconcile before implementing the search input.
+
+## 2026-12-14 — Search input switched to controlled `useState`
+
+- **Did:** Changed the city search input in `src/components/Search/Search.tsx` to a controlled input: value kept in `useState` (`search`), bound with `value={search}` and updated via `onChange`. Removed the `FormData` read and the now-unused `name` attribute.
+- **Options considered:** uncontrolled (`FormData` on submit) vs controlled (`useState`). Criteria/reading: `docs/TASK.md` Feature 2; `docs/hooks.md` → Basic Hooks (`useState`).
+- **Decision & justification:** Declined by student — chose the controlled `useState` approach, but no reason was given. Justification still owed.
+- **Concepts explained:** controlled vs uncontrolled inputs; ownership of the value (`value` + `onChange` makes state the source of truth).
+- **TODO:** Student to add a one-line justification for switching to `useState`.
