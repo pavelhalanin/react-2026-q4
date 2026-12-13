@@ -1,9 +1,14 @@
 .country_card {
   border: 1px solid #06c;
-  display: flex;
+
   padding: 8px;
-  gap: 8px;
+
   border-radius: 8px;
+}
+
+.country_card__inner {
+  display: flex;
+  gap: 8px;
 }
 
 .country_card__image_block {

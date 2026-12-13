@@ -5,6 +5,7 @@ import { SearchResult } from './SearchResult/SearchResult';
 import { sleep } from '../../core/sleep/sleep';
 import styles from './Search.module.css';
 import { useCountriesResult } from '../../state/countries/CountriesState';
+import { TemperatureResult } from './TemperatureResult/TemperatureResult';
 
 export const Search = (): ReactNode => {
   const { countriesResult, patchCountriesResult } = useCountriesResult();
@@ -34,6 +35,9 @@ export const Search = (): ReactNode => {
       <form onSubmit={onSubmit}>
         <input type="search" name="search" className={styles.input} />
       </form>
+      <div style={{ marginTop: '8px' }}>
+        <TemperatureResult />
+      </div>
       <div className={styles.search_result_block}>
         <SearchResult {...countriesResult} />
       </div>

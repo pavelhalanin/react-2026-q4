@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import styles from './DangerAlert.module.css';
 
-interface DangerAlertDto {
+export interface DangerAlertDto {
   children: ReactNode;
 }
 

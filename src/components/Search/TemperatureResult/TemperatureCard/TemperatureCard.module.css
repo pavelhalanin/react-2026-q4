@@ -1,0 +1,16 @@
+.country_card__inner {
+  display: flex;
+  gap: 8px;
+}
+
+.country_card__image_block {
+  width: 30px;
+  height: 30px;
+}
+
+.country_card__image_block > img {
+  max-width: 30px;
+  max-height: 30px;
+  width: auto;
+  height: auto;
+}

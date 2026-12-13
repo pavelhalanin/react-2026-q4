@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import styles from './InfoAlert.module.css';
 
-interface InfoAlertDto {
+export interface InfoAlertDto {
   children: ReactNode;
 }
 
