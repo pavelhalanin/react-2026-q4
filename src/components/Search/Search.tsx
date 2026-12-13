@@ -1,21 +1,13 @@
-import { useState, type ReactNode, type SubmitEvent } from 'react';
+import { type ReactNode, type SubmitEvent } from 'react';
 import type { CountryFetchResultDto } from '../../core/api/countries/countries.dto';
 import { fetchCountries } from '../../core/api/countries/fetchCountries';
-import type { CountriesResultDto } from './Search.dto';
 import { SearchResult } from './SearchResult/SearchResult';
 import { sleep } from '../../core/sleep/sleep';
 import styles from './Search.module.css';
+import { useCountriesResult } from '../../state/countries/CountriesState';
 
 export const Search = (): ReactNode => {
-  const [countriesResult, setCountriesResult] = useState<CountriesResultDto>({
-    search: '',
-    error: null,
-    isLoading: false,
-    data: [],
-  });
-
-  const patch = (next: Partial<CountriesResultDto>): void =>
-    setCountriesResult((prev) => ({ ...prev, ...next }));
+  const { countriesResult, patchCountriesResult } = useCountriesResult();
 
   const onSubmit = async (event: SubmitEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
@@ -23,17 +15,17 @@ export const Search = (): ReactNode => {
     const search = String(value);
 
     if (search.length === 0) {
-      patch({ search, error: null, isLoading: false, data: [] });
+      patchCountriesResult({ search, error: null, isLoading: false, data: [] });
       return;
     }
 
     try {
-      patch({ search, error: null, isLoading: true });
+      patchCountriesResult({ search, error: null, isLoading: true });
       await sleep(1000);
       const data = (await fetchCountries(search)) as CountryFetchResultDto;
-      patch({ search, error: null, isLoading: false, data: data.results });
+      patchCountriesResult({ search, error: null, isLoading: false, data: data.results });
     } catch (exception) {
-      patch({ error: String(exception), isLoading: false });
+      patchCountriesResult({ error: String(exception), isLoading: false });
     }
   };
 
