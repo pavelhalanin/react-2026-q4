@@ -34,12 +34,17 @@ export default class ErrorBoundary extends Component<ErrorBoundaryDto, ErrorBoun
     }));
   }
 
+  private handleReset = (): void => {
+    this.setState({ errorBoundary: null });
+  };
+
   render(): ReactNode {
     if (this.state.errorBoundary) {
       return (
         <DangerAlert>
           <h2>Fallback UI (ErrorBoundary)</h2>
           {this.state.errorBoundary}
+          <button onClick={this.handleReset}>Try again</button>
         </DangerAlert>
       );
     }
