@@ -2,6 +2,7 @@ import { Search } from './components/Search/Search';
 import './App.css';
 import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import type { ReactNode } from 'react';
+import { TemperatureStateProvider } from './state/temperature/TemperatureState';
 
 /**
  * Placeholder starting point.
@@ -14,7 +15,9 @@ import type { ReactNode } from 'react';
 export function App(): ReactNode {
   return (
     <ErrorBoundary>
-      <Search />
+      <TemperatureStateProvider>
+        <Search />
+      </TemperatureStateProvider>
     </ErrorBoundary>
   );
 }
