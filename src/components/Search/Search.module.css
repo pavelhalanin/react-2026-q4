@@ -1,0 +1,12 @@
+.input {
+  width: 100%;
+  background-color: transparent;
+  border: 1px solid #06c;
+  color: white;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.search_result_block {
+  padding-top: 8px;
+}
