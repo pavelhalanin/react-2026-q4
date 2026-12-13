@@ -3,6 +3,7 @@ import { render, cleanup } from '@testing-library/react';
 import { CountrySearchCard } from './CountrySearchCard';
 import type { CountryDto } from '../../../core/api/countries/countries.dto';
 import type { ReactNode } from 'react';
+import type { TemperatureContextValue } from '../../../state/temperature/TemperatureState';
 
 vi.mock('../../../core/api/countries/getCountryImageSrc', () => ({
   getCountryImageSrc: vi.fn((code: string) => `https://example.com/${code}.png`),
@@ -14,6 +15,13 @@ vi.mock('./CountryGeoRow/CountryGeoRow', () => ({
 
 vi.mock('./CountryRow/CountryRow', () => ({
   CountryRow: (): ReactNode => null,
+}));
+
+vi.mock('../../../state/temperature/TemperatureState', () => ({
+  useTemperatureState: (): TemperatureContextValue => ({
+    temperetureState: { selectedCountry: null, error: null, isLoading: false, data: null },
+    patchTemperatureState: vi.fn(),
+  }),
 }));
 
 const createCountry = (overrides: Partial<CountryDto> = {}): CountryDto =>

@@ -3,6 +3,10 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Search } from './Search';
 import type { CountriesResultDto } from './Search.dto';
+import { fetchCountries } from '../../core/api/countries/fetchCountries';
+import { sleep } from '../../core/sleep/sleep';
+import type { ReactNode } from 'react';
+import type { TemperatureContextValue } from '../../state/temperature/TemperatureState';
 
 vi.mock('../../core/api/countries/fetchCountries', () => ({
   fetchCountries: vi.fn(),
@@ -23,9 +27,12 @@ vi.mock('./SearchResult/SearchResult', () => ({
   ),
 }));
 
-import { fetchCountries } from '../../core/api/countries/fetchCountries';
-import { sleep } from '../../core/sleep/sleep';
-import type { ReactNode } from 'react';
+vi.mock('../../state/temperature/TemperatureState', () => ({
+  useTemperatureState: (): TemperatureContextValue => ({
+    temperetureState: { selectedCountry: null, error: null, isLoading: false, data: null },
+    patchTemperatureState: vi.fn(),
+  }),
+}));
 
 const getResultProps = (): { search: string; error: string; isLoading: string; data: string } => ({
   search: screen.getByTestId('sr-search').textContent,
