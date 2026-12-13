@@ -15,3 +15,11 @@
 - **Decision & justification:** Declined by student — chose the controlled `useState` approach, but no reason was given. Justification still owed.
 - **Concepts explained:** controlled vs uncontrolled inputs; ownership of the value (`value` + `onChange` makes state the source of truth).
 - **TODO:** Student to add a one-line justification for switching to `useState`.
+
+## 2026-12-14 — Error Boundary design & recovery
+
+- **Did:** Settled the Error Boundary design: boundary at the app root (wrapping the providers + `Search` in `App.tsx`), fallback rendered via `DangerAlert`, test trigger via `ThrowButton` (throws during its own render), and logging in `componentDidCatch`. Recovery: a "try again" control in the fallback that resets the boundary state instead of reloading the page.
+- **Options considered:** recovery approaches — (A) "Try again" in fallback that resets boundary state; (B) reload the page; (C) no in-app recovery, manual browser reload. Criteria: can the user return without a full reload, what is shown vs logged, testability. Reading: `docs/TASK.md` Feature 7; Error Boundary link in `docs/README.md`.
+- **Decision & justification:** Chose A — the task doesn't explicitly require a cancel/recovery button, but it's better to have one so the page doesn't have to be reloaded.
+- **Concepts explained:** boundaries catch errors thrown during render/lifecycle, but not in event handlers; throwing in `onClick` would escape the boundary; on catch the subtree unmounts, so recovery requires resetting the boundary state.
+- **TODO:** Implement the "try again" reset in the `ErrorBoundary` fallback.
