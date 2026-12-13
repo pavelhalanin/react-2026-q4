@@ -49,4 +49,16 @@ describe('CountryRow', () => {
     expect(screen.getByText('Population:')).toBeInTheDocument();
     expect(screen.getByText('1000')).toBeInTheDocument();
   });
+
+  it('appends postValue with a leading space', () => {
+    render(
+      <table>
+        <tbody>
+          <CountryRow title="Temperature" value={'0.00'} postValue="C" />
+        </tbody>
+      </table>,
+    );
+
+    expect(screen.getByText('0.00 C')).toBeInTheDocument();
+  });
 });
