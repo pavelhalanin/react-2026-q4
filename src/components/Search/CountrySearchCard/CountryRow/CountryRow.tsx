@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 
-interface CountriyRowDto {
+export interface CountriyRowDto {
   title: string;
   value: unknown;
+  postValue?: unknown;
 }
 
 export const CountryRow = (props: CountriyRowDto): ReactNode => {
@@ -13,7 +14,10 @@ export const CountryRow = (props: CountriyRowDto): ReactNode => {
   return (
     <tr>
       <td>{props.title}:</td>
-      <td>{String(props.value)}</td>
+      <td>
+        {String(props.value)}
+        {props.postValue ? ` ${props.postValue}` : ''}
+      </td>
     </tr>
   );
 };
