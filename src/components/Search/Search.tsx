@@ -1,4 +1,4 @@
-import { type ReactNode, type SubmitEvent } from 'react';
+import { useState, type ReactNode, type SubmitEvent } from 'react';
 import type { CountryFetchResultDto } from '../../core/api/countries/countries.dto';
 import { fetchCountries } from '../../core/api/countries/fetchCountries';
 import { SearchResult } from './SearchResult/SearchResult';
@@ -11,11 +11,10 @@ import { TemperatureUnitSelect } from '../TemperatureUnitSelect/TemperatureUnitS
 
 export const Search = (): ReactNode => {
   const { countriesResult, patchCountriesResult } = useCountriesResult();
+  const [search, setSearch] = useState<string>('');
 
   const onSubmit = async (event: SubmitEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
-    const value = new FormData(event.currentTarget).get('search');
-    const search = String(value);
 
     if (search.length === 0) {
       patchCountriesResult({ search, error: null, isLoading: false, data: [] });
@@ -37,7 +36,12 @@ export const Search = (): ReactNode => {
       <ThrowButton />
       <TemperatureUnitSelect />
       <form onSubmit={onSubmit}>
-        <input type="search" name="search" className={styles.input} />
+        <input
+          type="search"
+          className={styles.input}
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
       </form>
       <div style={{ marginTop: '8px' }}>
         <TemperatureResult />
