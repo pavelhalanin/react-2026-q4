@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { DangerAlert } from '../Alert/DangerAlert/DangerAlert';
 
 interface ErrorBoundaryDto {
   children: ReactNode;
@@ -13,20 +14,36 @@ interface DerivedStateFromErrorDto {
 }
 
 export default class ErrorBoundary extends Component<ErrorBoundaryDto, ErrorBoundaryStateDto> {
-  constructor(_props: ErrorBoundaryDto) {
-    super(_props);
-    throw new Error('Not implemented');
+  constructor(props: ErrorBoundaryDto) {
+    super(props);
+
+    this.state = {
+      errorBoundary: null,
+    };
   }
 
-  static getDerivedStateFromError(_error: Error): DerivedStateFromErrorDto {
-    throw new Error('Not implemented');
+  static getDerivedStateFromError(error: Error): DerivedStateFromErrorDto {
+    return { errorBoundary: error.toString() };
   }
 
-  componentDidCatch(_error: Error, _errorInfo: ErrorInfo): void {
-    throw new Error('Not implemented');
+  componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
+    console.info('Fallback UI (ErrorBoundary):', error, errorInfo);
+    this.setState((prevState) => ({
+      ...prevState,
+      errorBoundary: `${error}`,
+    }));
   }
 
   render(): ReactNode {
-    throw new Error('Not implemented');
+    if (this.state.errorBoundary) {
+      return (
+        <DangerAlert>
+          <h2>Fallback UI (ErrorBoundary)</h2>
+          {this.state.errorBoundary}
+        </DangerAlert>
+      );
+    }
+
+    return this.props.children;
   }
 }
