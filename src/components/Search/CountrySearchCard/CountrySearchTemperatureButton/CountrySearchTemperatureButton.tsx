@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { fetchTemperature } from '../../../../core/api/temperatures/fetchTemperature';
 import { useTemperatureState } from '../../../../state/temperature/TemperatureState';
 import type { TemperatureDto } from '../../../../core/api/temperatures/temperature.dto';
 import type { CountryDto } from '../../../../core/api/countries/countries.dto';
+import { useTemperatureUnitState } from '../../../../state/temperatureUnit/TemperatureUnitState';
 
 interface CountrySearchTemperatureButtonDto {
   country: CountryDto;
@@ -12,6 +13,7 @@ export const CountrySearchTemperatureButton = (
   props: CountrySearchTemperatureButtonDto,
 ): ReactNode => {
   const { patchTemperatureState } = useTemperatureState();
+  const { temperatureUnitState } = useTemperatureUnitState();
 
   const startFetchTemperature = async (): Promise<void> => {
     try {
@@ -24,7 +26,7 @@ export const CountrySearchTemperatureButton = (
       const fetchData = await fetchTemperature(
         props.country.latitude,
         props.country.longitude,
-        'celsius',
+        temperatureUnitState.temperatureUnit,
       );
       const data = fetchData as TemperatureDto;
       patchTemperatureState({
