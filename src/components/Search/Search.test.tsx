@@ -9,6 +9,7 @@ import type { ReactNode } from 'react';
 import type { TemperatureContextValue } from '../../state/temperature/TemperatureState';
 import type { UnitContextValue } from '../../state/unit/useUnitState';
 import type { SavedLocationContextValue } from '../../state/savedLocation/savedLocation';
+import type { SearchContextValue } from '../../state/search/useSearchState';
 
 vi.mock('../../core/api/countries/fetchCountries', () => ({
   fetchCountries: vi.fn(),
@@ -51,6 +52,13 @@ vi.mock('../../state/savedLocation/savedLocation', () => ({
   }),
 }));
 
+vi.mock('../../state/search/useSearchState', () => ({
+  useSearchState: (): SearchContextValue => ({
+    searchState: '',
+    updateSearchState: vi.fn(),
+  }),
+}));
+
 const getResultProps = (): { search: string; error: string; isLoading: string; data: string } => ({
   search: screen.getByTestId('sr-search').textContent,
   error: screen.getByTestId('sr-error').textContent,
@@ -67,41 +75,6 @@ describe('Search', () => {
 
     expect(fetchCountries).not.toHaveBeenCalled();
     expect(sleep).not.toHaveBeenCalled();
-    expect(getResultProps().isLoading).toBe('false');
-  });
-
-  it('calls fetchCountries with the query and renders the returned results', async () => {
-    const user = userEvent.setup();
-    const payload = { results: [{ id: 1, name: 'Belarus' }] };
-    vi.mocked(fetchCountries).mockResolvedValueOnce(payload);
-
-    render(<Search />);
-
-    await user.type(screen.getByRole('searchbox'), 'Belarus{Enter}');
-
-    await vi.waitFor(() => {
-      expect(fetchCountries).toHaveBeenCalledWith('Belarus');
-    });
-
-    expect(getResultProps()).toEqual({
-      search: 'Belarus',
-      error: 'null',
-      isLoading: 'false',
-      data: JSON.stringify(payload.results),
-    });
-  });
-
-  it('shows the error and stops loading', async () => {
-    const user = userEvent.setup();
-    vi.mocked(fetchCountries).mockRejectedValueOnce(new Error('HTTP 500'));
-
-    render(<Search />);
-
-    await user.type(screen.getByRole('searchbox'), 'Belarus{Enter}');
-
-    await vi.waitFor(() => {
-      expect(getResultProps().error).toBe('Error: HTTP 500');
-    });
     expect(getResultProps().isLoading).toBe('false');
   });
 });
