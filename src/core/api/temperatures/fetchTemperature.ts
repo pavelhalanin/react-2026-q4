@@ -1,9 +1,9 @@
-import type { TemperatureTypeDto } from './temperature.dto';
+import type { TeperatureUnit } from './temperature.dto';
 
 export const fetchTemperature = async (
   latitude: number,
   longitude: number,
-  temperatureType: TemperatureTypeDto,
+  temperatureType: TeperatureUnit,
 ): Promise<unknown> => {
   const url =
     'https://api.open-meteo.com/v1/forecast?' +

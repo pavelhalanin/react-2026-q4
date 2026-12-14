@@ -3,7 +3,7 @@ import './App.css';
 import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import type { ReactNode } from 'react';
 import { TemperatureStateProvider } from './state/temperature/TemperatureState';
-import { TemperatureUnitStateProvider } from './state/temperatureUnit/TemperatureUnitState';
+import { UnitStateProvider } from './state/unit/useUnitState';
 
 /**
  * Placeholder starting point.
@@ -17,9 +17,9 @@ export function App(): ReactNode {
   return (
     <ErrorBoundary>
       <TemperatureStateProvider>
-        <TemperatureUnitStateProvider>
+        <UnitStateProvider>
           <Search />
-        </TemperatureUnitStateProvider>
+        </UnitStateProvider>
       </TemperatureStateProvider>
     </ErrorBoundary>
   );

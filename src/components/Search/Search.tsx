@@ -7,7 +7,7 @@ import styles from './Search.module.css';
 import { useCountriesResult } from '../../state/countries/CountriesState';
 import { TemperatureResult } from './TemperatureResult/TemperatureResult';
 import ThrowButton from '../ThrowButton/ThrowButton';
-import { TemperatureUnitSelect } from '../TemperatureUnitSelect/TemperatureUnitSelect';
+import { UnitSelect } from '../UnitSelect/UnitSelect';
 
 export const Search = (): ReactNode => {
   const { countriesResult, patchCountriesResult } = useCountriesResult();
@@ -34,7 +34,7 @@ export const Search = (): ReactNode => {
   return (
     <div>
       <ThrowButton />
-      <TemperatureUnitSelect />
+      <UnitSelect />
       <form onSubmit={onSubmit}>
         <input
           type="search"
