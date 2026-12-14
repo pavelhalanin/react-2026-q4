@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import ErrorBoundary from './ErrorBoundary';
 import type { ReactNode } from 'react';
 
@@ -72,5 +72,27 @@ describe('ErrorBoundary', () => {
       expect.any(Error),
       expect.objectContaining({ componentStack: expect.any(String) }),
     );
+  });
+
+  it('resets the error state when "Try again" is clicked', () => {
+    const { rerender } = render(
+      <ErrorBoundary>
+        <Bomb shouldThrow={true} />
+      </ErrorBoundary>,
+    );
+
+    expect(screen.getByTestId('danger-alert')).toBeInTheDocument();
+    expect(screen.getByText('Fallback UI (ErrorBoundary)')).toBeInTheDocument();
+
+    rerender(
+      <ErrorBoundary>
+        <Bomb shouldThrow={false} />
+      </ErrorBoundary>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+
+    expect(screen.queryByTestId('danger-alert')).not.toBeInTheDocument();
+    expect(screen.getByText('Safe content')).toBeInTheDocument();
   });
 });
