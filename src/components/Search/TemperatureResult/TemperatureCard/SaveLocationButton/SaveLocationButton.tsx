@@ -1,0 +1,18 @@
+import type { ReactNode } from 'react';
+import type { CountryDto } from '../../../../../core/api/countries/countries.dto';
+import type { TemperatureDto } from '../../../../../core/api/temperatures/temperature.dto';
+import { useSavedLocationState } from '../../../../../state/savedLocation/savedLocation';
+
+interface SaveLocationButtonPropsDto {
+  temperatureData: TemperatureDto;
+  countryData: CountryDto;
+}
+
+export const SaveLocationButton = (props: SaveLocationButtonPropsDto): ReactNode => {
+  const { addSavedLocation } = useSavedLocationState();
+  return (
+    <button onClick={() => addSavedLocation(props.temperatureData, props.countryData)}>
+      Save location
+    </button>
+  );
+};

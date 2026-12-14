@@ -1,0 +1,11 @@
+.saved_location__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.saved_location__card {
+  border: 1px solid #06c;
+  border-radius: 8px;
+  padding: 8px;
+}

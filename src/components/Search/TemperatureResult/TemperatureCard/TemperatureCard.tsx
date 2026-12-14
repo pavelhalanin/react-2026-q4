@@ -5,6 +5,7 @@ import { InfoAlert } from '../../../Alert/InfoAlert/InfoAlert';
 import { getCountryImageSrc } from '../../../../core/api/countries/getCountryImageSrc';
 import { CountryRow } from '../../CountrySearchCard/CountryRow/CountryRow';
 import { CountryGeoRow } from '../../CountrySearchCard/CountryGeoRow/CountryGeoRow';
+import { SaveLocationButton } from './SaveLocationButton/SaveLocationButton';
 
 export const TemperatureCard = (): ReactNode => {
   const { temperetureState } = useTemperatureState();
@@ -45,6 +46,7 @@ export const TemperatureCard = (): ReactNode => {
               <CountryRow title="Time" value={data.current.time} />
             </tbody>
           </table>
+          <SaveLocationButton countryData={country} temperatureData={data} />
         </div>
       </div>
     </InfoAlert>

@@ -8,6 +8,8 @@ import { useCountriesResult } from '../../state/countries/CountriesState';
 import { TemperatureResult } from './TemperatureResult/TemperatureResult';
 import ThrowButton from '../ThrowButton/ThrowButton';
 import { UnitSelect } from '../UnitSelect/UnitSelect';
+import { SavedLocations } from '../SavedLocations/SavedLocations';
+import type { CountriesResultDto } from './Search.dto';
 
 export const Search = (): ReactNode => {
   const { countriesResult, patchCountriesResult } = useCountriesResult();
@@ -25,7 +27,12 @@ export const Search = (): ReactNode => {
       patchCountriesResult({ search, error: null, isLoading: true });
       await sleep(1000);
       const data = (await fetchCountries(search)) as CountryFetchResultDto;
-      patchCountriesResult({ search, error: null, isLoading: false, data: data.results });
+      patchCountriesResult({
+        search,
+        error: null,
+        isLoading: false,
+        data: data.results,
+      });
     } catch (exception) {
       patchCountriesResult({ error: String(exception), isLoading: false });
     }
@@ -46,8 +53,25 @@ export const Search = (): ReactNode => {
       <div style={{ marginTop: '8px' }}>
         <TemperatureResult />
       </div>
-      <div className={styles.search_result_block}>
-        <SearchResult {...countriesResult} />
+      <SearhBottomPart countriesResult={countriesResult} />
+    </div>
+  );
+};
+
+interface SearchBottomPartPropsDto {
+  countriesResult: CountriesResultDto;
+}
+
+const SearhBottomPart = (props: SearchBottomPartPropsDto): ReactNode => {
+  return (
+    <div style={{ display: 'flex', gap: '8px' }}>
+      <div style={{ width: '50%' }}>
+        <div>Search result</div>
+        <SearchResult {...props.countriesResult} />
+      </div>
+      <div style={{ width: '50%' }}>
+        <div>Saved locations</div>
+        <SavedLocations />
       </div>
     </div>
   );
