@@ -2,6 +2,7 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 import type { Unit } from '../unit/useUnitState';
 import type { CountryDto } from '../../core/api/countries/countries.dto';
 import type { TemperatureDto } from '../../core/api/temperatures/temperature.dto';
+import { useLocalStorage } from '../../hook/useLocalStorage/useLocalStorage';
 
 interface SavedLocationStateDto {
   id: string;
@@ -51,15 +52,27 @@ const getData = (
 };
 
 export const SavedLocationStateProvider = (props: SavedLocationProviderPropsDto): ReactNode => {
-  const [savedLocations, setSavedLocations] = useState<Array<SavedLocationStateDto>>([]);
+  const { getItem, setItem } = useLocalStorage('saved_locations');
+
+  const unknowArray = getItem();
+  if (!isSavedLocationStateDtoArray(unknowArray)) {
+    setItem([]);
+  }
+  const array = getItem() as Array<SavedLocationStateDto>;
+
+  const [savedLocations, setSavedLocations] = useState<Array<SavedLocationStateDto>>(array);
 
   const addSavedLocation = (temperatureData: TemperatureDto, countryData: CountryDto): void => {
     const data = getData(temperatureData, countryData);
-    setSavedLocations([...savedLocations, data]);
+    const newArray = [...savedLocations, data];
+    setSavedLocations(newArray);
+    setItem(newArray);
   };
 
   const removeSavedLocation = (id: string): void => {
-    setSavedLocations(savedLocations.filter((e) => e.id !== id));
+    const newArray = savedLocations.filter((e) => e.id !== id);
+    setSavedLocations(newArray);
+    setItem(newArray);
   };
 
   return (
@@ -76,3 +89,44 @@ export const useSavedLocationState = (): SavedLocationContextValue => {
   if (!ctx) throw new Error('useSavedLocationState must be used within SavedLocationStateProvider');
   return ctx;
 };
+
+const VALID_UNITS: ReadonlyArray<Unit> = ['metric', 'imperial'];
+const VALID_STATUSES = ['idle', 'loading', 'success', 'error'] as const;
+type SavedLocationStatus = (typeof VALID_STATUSES)[number];
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+const isFiniteNumber = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isFinite(value);
+
+const isSavedLocationWeather = (
+  value: unknown,
+): value is NonNullable<SavedLocationStateDto['weather']> => {
+  if (!isRecord(value)) return false;
+  return (
+    isFiniteNumber(value.tempC) && isFiniteNumber(value.code) && isFiniteNumber(value.fetchedAt)
+  );
+};
+
+export const isSavedLocationStateDto = (value: unknown): value is SavedLocationStateDto => {
+  if (!isRecord(value)) return false;
+
+  const statusOk = VALID_STATUSES.includes(value.status as SavedLocationStatus);
+  const unitsOk = VALID_UNITS.includes(value.units as Unit);
+
+  return (
+    typeof value.id === 'string' &&
+    typeof value.name === 'string' &&
+    isFiniteNumber(value.latitude) &&
+    isFiniteNumber(value.longitude) &&
+    unitsOk &&
+    statusOk &&
+    (value.weather === undefined || isSavedLocationWeather(value.weather)) &&
+    (value.error === undefined || typeof value.error === 'string')
+  );
+};
+
+const isSavedLocationStateDtoArray = (value: unknown): value is SavedLocationStateDto[] =>
+  Array.isArray(value) &&
+  value.every((item): item is SavedLocationStateDto => isSavedLocationStateDto(item));
