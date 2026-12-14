@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { TemperatureStateProvider } from './state/temperature/TemperatureState';
 import { UnitStateProvider } from './state/unit/useUnitState';
 import { SavedLocationStateProvider } from './state/savedLocation/savedLocation';
+import { SearchStateProvider } from './state/search/useSearchState';
 
 /**
  * Placeholder starting point.
@@ -20,7 +21,9 @@ export function App(): ReactNode {
       <TemperatureStateProvider>
         <UnitStateProvider>
           <SavedLocationStateProvider>
-            <Search />
+            <SearchStateProvider>
+              <Search />
+            </SearchStateProvider>
           </SavedLocationStateProvider>
         </UnitStateProvider>
       </TemperatureStateProvider>

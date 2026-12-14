@@ -1,4 +1,4 @@
-import { useState, type ReactNode, type SubmitEvent } from 'react';
+import { useCallback, useEffect, type ReactNode, type SubmitEvent } from 'react';
 import type { CountryFetchResultDto } from '../../core/api/countries/countries.dto';
 import { fetchCountries } from '../../core/api/countries/fetchCountries';
 import { SearchResult } from './SearchResult/SearchResult';
@@ -10,10 +10,35 @@ import ThrowButton from '../ThrowButton/ThrowButton';
 import { UnitSelect } from '../UnitSelect/UnitSelect';
 import { SavedLocations } from '../SavedLocations/SavedLocations';
 import type { CountriesResultDto } from './Search.dto';
+import { useSearchState } from '../../state/search/useSearchState';
 
 export const Search = (): ReactNode => {
   const { countriesResult, patchCountriesResult } = useCountriesResult();
-  const [search, setSearch] = useState<string>('');
+  const { searchState: search, updateSearchState } = useSearchState();
+
+  const runSearch = useCallback(
+    async (query: string): Promise<void> => {
+      try {
+        patchCountriesResult({ search: query, error: null, isLoading: true });
+        await sleep(1000);
+        const data = (await fetchCountries(query)) as CountryFetchResultDto;
+        patchCountriesResult({ search: query, error: null, isLoading: false, data: data.results });
+      } catch (exception) {
+        patchCountriesResult({ error: String(exception), isLoading: false });
+      }
+    },
+    [patchCountriesResult],
+  );
+
+  const initRun = (): void => {
+    if (search) {
+      runSearch(search);
+    }
+  };
+
+  useEffect(() => {
+    initRun();
+  }, []);
 
   const onSubmit = async (event: SubmitEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
@@ -23,19 +48,7 @@ export const Search = (): ReactNode => {
       return;
     }
 
-    try {
-      patchCountriesResult({ search, error: null, isLoading: true });
-      await sleep(1000);
-      const data = (await fetchCountries(search)) as CountryFetchResultDto;
-      patchCountriesResult({
-        search,
-        error: null,
-        isLoading: false,
-        data: data.results,
-      });
-    } catch (exception) {
-      patchCountriesResult({ error: String(exception), isLoading: false });
-    }
+    await runSearch(search);
   };
 
   return (
@@ -47,7 +60,7 @@ export const Search = (): ReactNode => {
           type="search"
           className={styles.input}
           value={search}
-          onChange={(event) => setSearch(event.target.value)}
+          onChange={(event) => updateSearchState(event.target.value)}
         />
       </form>
       <div style={{ marginTop: '8px' }}>
