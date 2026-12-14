@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { fetchTemperature } from './fetchTemperature';
-import type { TemperatureTypeDto } from './temperature.dto';
+import type { TemperatureUnit } from './temperature.dto';
 
 const createResponse = (body: string, status = 200): Response =>
   ({
@@ -23,7 +23,7 @@ describe('fetchTemperature', () => {
     const payload = { current: { temperature_2m: 20 } };
     vi.mocked(globalThis.fetch).mockResolvedValueOnce(createResponse(JSON.stringify(payload)));
 
-    const data = await fetchTemperature(1, 2, 'celsius' as TemperatureTypeDto);
+    const data = await fetchTemperature(1, 2, 'celsius' as TemperatureUnit);
 
     expect(data).toEqual(payload);
   });
@@ -32,7 +32,7 @@ describe('fetchTemperature', () => {
     const payload = { current: { temperature_2m: 68 } };
     vi.mocked(globalThis.fetch).mockResolvedValueOnce(createResponse(JSON.stringify(payload)));
 
-    await fetchTemperature(1, 2, 'fahrenheit' as TemperatureTypeDto);
+    await fetchTemperature(1, 2, 'fahrenheit' as TemperatureUnit);
 
     const fetchMock = vi.mocked(globalThis.fetch);
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -46,7 +46,7 @@ describe('fetchTemperature', () => {
     const payload = { current: { temperature_2m: 20 } };
     vi.mocked(globalThis.fetch).mockResolvedValueOnce(createResponse(JSON.stringify(payload)));
 
-    await fetchTemperature(1, 2, 'celsius' as TemperatureTypeDto);
+    await fetchTemperature(1, 2, 'celsius' as TemperatureUnit);
 
     const fetchMock = vi.mocked(globalThis.fetch);
     const calledUrl = fetchMock.mock.calls[0][0] as string;
@@ -58,23 +58,19 @@ describe('fetchTemperature', () => {
   it('throws "HTTP 404" when response is not 200', async () => {
     vi.mocked(globalThis.fetch).mockResolvedValueOnce(createResponse('Not Found', 404));
 
-    await expect(fetchTemperature(1, 2, 'celsius' as TemperatureTypeDto)).rejects.toThrow(
-      'HTTP 404',
-    );
+    await expect(fetchTemperature(1, 2, 'celsius' as TemperatureUnit)).rejects.toThrow('HTTP 404');
   });
 
   it('throws "HTTP 500" on server error', async () => {
     vi.mocked(globalThis.fetch).mockResolvedValueOnce(createResponse('Server Error', 500));
 
-    await expect(fetchTemperature(1, 2, 'celsius' as TemperatureTypeDto)).rejects.toThrow(
-      'HTTP 500',
-    );
+    await expect(fetchTemperature(1, 2, 'celsius' as TemperatureUnit)).rejects.toThrow('HTTP 500');
   });
 
   it('propagates network errors from fetch', async () => {
     vi.mocked(globalThis.fetch).mockRejectedValueOnce(new TypeError('Failed to fetch'));
 
-    await expect(fetchTemperature(1, 2, 'celsius' as TemperatureTypeDto)).rejects.toThrow(
+    await expect(fetchTemperature(1, 2, 'celsius' as TemperatureUnit)).rejects.toThrow(
       'Failed to fetch',
     );
   });
@@ -82,8 +78,6 @@ describe('fetchTemperature', () => {
   it('propagates JSON parse errors', async () => {
     vi.mocked(globalThis.fetch).mockResolvedValueOnce(createResponse('not-json'));
 
-    await expect(fetchTemperature(1, 2, 'celsius' as TemperatureTypeDto)).rejects.toThrow(
-      SyntaxError,
-    );
+    await expect(fetchTemperature(1, 2, 'celsius' as TemperatureUnit)).rejects.toThrow(SyntaxError);
   });
 });

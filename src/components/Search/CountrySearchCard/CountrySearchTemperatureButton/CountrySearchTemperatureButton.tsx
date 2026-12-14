@@ -4,6 +4,7 @@ import { useTemperatureState } from '../../../../state/temperature/TemperatureSt
 import type { TemperatureDto } from '../../../../core/api/temperatures/temperature.dto';
 import type { CountryDto } from '../../../../core/api/countries/countries.dto';
 import { useUnitState } from '../../../../state/unit/useUnitState';
+import { getTemperatureUnitByTypeUnit } from '../../../../core/api/temperatures/getTemperatureUnitByTypeUnit';
 
 interface CountrySearchTemperatureButtonDto {
   country: CountryDto;
@@ -26,7 +27,7 @@ export const CountrySearchTemperatureButton = (
       const fetchData = await fetchTemperature(
         props.country.latitude,
         props.country.longitude,
-        unitState === 'metric' ? 'celsius' : 'fahrenheit',
+        getTemperatureUnitByTypeUnit(unitState),
       );
       const data = fetchData as TemperatureDto;
       patchTemperatureState({

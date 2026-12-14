@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 
-type Unit = 'metric' | 'imperial';
+export type Unit = 'metric' | 'imperial';
 
 export interface UnitContextValue {
   unitState: Unit;

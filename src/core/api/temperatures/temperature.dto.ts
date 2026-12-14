@@ -18,4 +18,4 @@ export interface TemperatureDto {
   };
 }
 
-export type TeperatureUnit = 'celsius' | 'fahrenheit';
+export type TemperatureUnit = 'celsius' | 'fahrenheit';
