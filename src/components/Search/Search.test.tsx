@@ -8,6 +8,7 @@ import { sleep } from '../../core/sleep/sleep';
 import type { ReactNode } from 'react';
 import type { TemperatureContextValue } from '../../state/temperature/TemperatureState';
 import type { UnitContextValue } from '../../state/unit/useUnitState';
+import type { SavedLocationContextValue } from '../../state/savedLocation/savedLocation';
 
 vi.mock('../../core/api/countries/fetchCountries', () => ({
   fetchCountries: vi.fn(),
@@ -39,6 +40,14 @@ vi.mock('../../state/unit/useUnitState', () => ({
   useUnitState: (): UnitContextValue => ({
     unitState: 'metric',
     setUnitState: vi.fn(),
+  }),
+}));
+
+vi.mock('../../state/savedLocation/savedLocation', () => ({
+  useSavedLocationState: (): SavedLocationContextValue => ({
+    savedLocations: [],
+    addSavedLocation: vi.fn(),
+    removeSavedLocation: vi.fn(),
   }),
 }));
 

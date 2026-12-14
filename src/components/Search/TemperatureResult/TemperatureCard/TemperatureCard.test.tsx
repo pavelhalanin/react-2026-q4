@@ -7,6 +7,7 @@ import type { CountryDto } from '../../../../core/api/countries/countries.dto';
 import type { ReactNode } from 'react';
 import type { InfoAlertDto } from '../../../Alert/InfoAlert/InfoAlert';
 import type { CountriyRowDto } from '../../CountrySearchCard/CountryRow/CountryRow';
+import type { SavedLocationContextValue } from '../../../../state/savedLocation/savedLocation';
 
 vi.mock('../../../../state/temperature/TemperatureState', () => ({
   useTemperatureState: vi.fn(),
@@ -14,6 +15,14 @@ vi.mock('../../../../state/temperature/TemperatureState', () => ({
 
 vi.mock('../../../../core/api/countries/getCountryImageSrc', () => ({
   getCountryImageSrc: vi.fn(),
+}));
+
+vi.mock('../../../../state/savedLocation/savedLocation', () => ({
+  useSavedLocationState: (): SavedLocationContextValue => ({
+    savedLocations: [],
+    addSavedLocation: vi.fn(),
+    removeSavedLocation: vi.fn(),
+  }),
 }));
 
 vi.mock('../../../Alert/InfoAlert/InfoAlert', () => ({
