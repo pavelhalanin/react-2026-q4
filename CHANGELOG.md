@@ -23,3 +23,11 @@
 - **Decision & justification:** Chose A — the task doesn't explicitly require a cancel/recovery button, but it's better to have one so the page doesn't have to be reloaded.
 - **Concepts explained:** boundaries catch errors thrown during render/lifecycle, but not in event handlers; throwing in `onClick` would escape the boundary; on catch the subtree unmounts, so recovery requires resetting the boundary state.
 - **TODO:** Done — added `handleReset` (sets `errorBoundary: null`) and a "Try again" button in the fallback; verified in the browser (trigger → fallback → reset → app works without reload). Left: drop the redundant `setState` in `componentDidCatch`.
+
+## 2026-12-14 — Saved-locations state tool: `useReducer`
+
+- **Did:** Started the saved-locations collection (Feature 4) as a `useReducer`-based hook `src/hook/useSavedCountries/useSavedCountries.ts` with a `SavedCountry` item and `ADD`/`REMOVE`/`UPDATE` actions.
+- **Options considered:** `useState` vs `useReducer` for the collection; criteria — consistency of add/remove/refetch as it changes, expressing the per-item `idle → loading → success/error` lifecycle, unit-testability of the update logic. Reading: `docs/hooks.md` → Basic Hooks (`useState`) and Advanced Hooks (`useReducer`); `docs/TASK.md` Feature 4.
+- **Decision & justification:** Declined by student — chose `useReducer`, but no reason was given despite being asked. Justification still owed.
+- **Concepts explained:** what a reducer is and why it helps (centralized pure transitions, testable in isolation); where the collection state lives (a provider/hook like `CountriesState`); the fixed `SavedLocation` shape from the task.
+- **TODO:** Fix the `payload: id` type error; align the item shape with `SavedLocation` (units/status/error/weather, `id: string`); add per-item refetch + lifecycle actions; wire persistence via `useLocalStorage` (hook shape A/B/C still open).
