@@ -4,7 +4,7 @@ import { CountrySearchCard } from './CountrySearchCard';
 import type { CountryDto } from '../../../core/api/countries/countries.dto';
 import type { ReactNode } from 'react';
 import type { TemperatureContextValue } from '../../../state/temperature/TemperatureState';
-import type { TemperatureUnitContextValue } from '../../../state/temperatureUnit/TemperatureUnitState';
+import type { UnitContextValue } from '../../../state/unit/useUnitState';
 
 vi.mock('../../../core/api/countries/getCountryImageSrc', () => ({
   getCountryImageSrc: vi.fn((code: string) => `https://example.com/${code}.png`),
@@ -25,10 +25,10 @@ vi.mock('../../../state/temperature/TemperatureState', () => ({
   }),
 }));
 
-vi.mock('../../../state/temperatureUnit/TemperatureUnitState', () => ({
-  useTemperatureUnitState: (): TemperatureUnitContextValue => ({
-    temperatureUnitState: { temperatureUnit: 'celsius' },
-    setTemperatureUnitState: vi.fn(),
+vi.mock('../../../state/unit/useUnitState', () => ({
+  useUnitState: (): UnitContextValue => ({
+    unitState: 'metric',
+    setUnitState: vi.fn(),
   }),
 }));
 

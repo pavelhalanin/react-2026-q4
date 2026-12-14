@@ -10,7 +10,7 @@ import type { CountryDto } from '../../../../core/api/countries/countries.dto';
 import type { TemperatureDto } from '../../../../core/api/temperatures/temperature.dto';
 import type { ReactNode } from 'react';
 import userEvent from '@testing-library/user-event';
-import type { TemperatureUnitContextValue } from '../../../../state/temperatureUnit/TemperatureUnitState';
+import type { UnitContextValue } from '../../../../state/unit/useUnitState';
 
 const user = userEvent.setup();
 
@@ -18,10 +18,10 @@ vi.mock('../../../../core/api/temperatures/fetchTemperature', () => ({
   fetchTemperature: vi.fn(),
 }));
 
-vi.mock('../../../../state/temperatureUnit/TemperatureUnitState', () => ({
-  useTemperatureUnitState: (): TemperatureUnitContextValue => ({
-    temperatureUnitState: { temperatureUnit: 'celsius' },
-    setTemperatureUnitState: vi.fn(),
+vi.mock('../../../../state/unit/useUnitState', () => ({
+  useUnitState: (): UnitContextValue => ({
+    unitState: 'metric',
+    setUnitState: vi.fn(),
   }),
 }));
 

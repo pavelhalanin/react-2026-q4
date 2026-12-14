@@ -7,7 +7,7 @@ import { fetchCountries } from '../../core/api/countries/fetchCountries';
 import { sleep } from '../../core/sleep/sleep';
 import type { ReactNode } from 'react';
 import type { TemperatureContextValue } from '../../state/temperature/TemperatureState';
-import type { TemperatureUnitContextValue } from '../../state/temperatureUnit/TemperatureUnitState';
+import type { UnitContextValue } from '../../state/unit/useUnitState';
 
 vi.mock('../../core/api/countries/fetchCountries', () => ({
   fetchCountries: vi.fn(),
@@ -35,10 +35,10 @@ vi.mock('../../state/temperature/TemperatureState', () => ({
   }),
 }));
 
-vi.mock('../../state/temperatureUnit/TemperatureUnitState', () => ({
-  useTemperatureUnitState: (): TemperatureUnitContextValue => ({
-    temperatureUnitState: { temperatureUnit: 'celsius' },
-    setTemperatureUnitState: vi.fn(),
+vi.mock('../../state/unit/useUnitState', () => ({
+  useUnitState: (): UnitContextValue => ({
+    unitState: 'metric',
+    setUnitState: vi.fn(),
   }),
 }));
 
