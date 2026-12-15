@@ -44,7 +44,11 @@ export default class ErrorBoundary extends Component<ErrorBoundaryDto, ErrorBoun
         <DangerAlert>
           <h2>Fallback UI (ErrorBoundary)</h2>
           {this.state.errorBoundary}
-          <button onClick={this.handleReset}>Try again</button>
+          <div style={{ paddingTop: '8px' }}>
+            <button className="btn btn-sm btn-warning" onClick={this.handleReset}>
+              Try again
+            </button>
+          </div>
         </DangerAlert>
       );
     }

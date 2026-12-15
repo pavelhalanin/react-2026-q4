@@ -24,7 +24,9 @@ export const SavedLocations = (): ReactNode => {
             <div>
               {e.weather?.tempC} {e.units === 'metric' ? '°C' : '°F'}
             </div>
-            <button onClick={() => removeSavedLocation(e.id)}>Remove saved location</button>
+            <button className="btn btn-sm btn-danger" onClick={() => removeSavedLocation(e.id)}>
+              Remove saved location
+            </button>
           </div>
         );
       })}

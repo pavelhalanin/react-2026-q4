@@ -48,5 +48,9 @@ export const CountrySearchTemperatureButton = (
     }
   };
 
-  return <button onClick={() => startFetchTemperature()}>Show temperature</button>;
+  return (
+    <button className="btn btn-sm btn-primary" onClick={() => startFetchTemperature()}>
+      Show temperature
+    </button>
+  );
 };

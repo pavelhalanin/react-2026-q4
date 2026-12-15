@@ -11,7 +11,10 @@ interface SaveLocationButtonPropsDto {
 export const SaveLocationButton = (props: SaveLocationButtonPropsDto): ReactNode => {
   const { addSavedLocation } = useSavedLocationState();
   return (
-    <button onClick={() => addSavedLocation(props.temperatureData, props.countryData)}>
+    <button
+      className="btn btn-sm btn-success"
+      onClick={() => addSavedLocation(props.temperatureData, props.countryData)}
+    >
       Save location
     </button>
   );
