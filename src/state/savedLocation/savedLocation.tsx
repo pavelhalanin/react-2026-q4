@@ -43,7 +43,7 @@ const getData = (
     units: temperatureData.current_units.temperature_2m === '°C' ? 'metric' : 'imperial',
     weather: {
       tempC: temperatureData.current.temperature_2m,
-      code: 0,
+      code: temperatureData.current.weather_code,
       fetchedAt: Date.now(),
     },
     status: 'success',

@@ -53,8 +53,10 @@ export const Search = (): ReactNode => {
 
   return (
     <div>
-      <ThrowButton />
-      <UnitSelect />
+      <div style={{ paddingBottom: '8px' }}>
+        <ThrowButton />
+        <UnitSelect />
+      </div>
       <form onSubmit={onSubmit}>
         <input
           type="search"
@@ -63,7 +65,7 @@ export const Search = (): ReactNode => {
           onChange={(event) => updateSearchState(event.target.value)}
         />
       </form>
-      <div style={{ marginTop: '8px' }}>
+      <div style={{ marginTop: '4px' }}>
         <TemperatureResult />
       </div>
       <SearhBottomPart countriesResult={countriesResult} />
@@ -77,7 +79,7 @@ interface SearchBottomPartPropsDto {
 
 const SearhBottomPart = (props: SearchBottomPartPropsDto): ReactNode => {
   return (
-    <div style={{ display: 'flex', gap: '8px' }}>
+    <div style={{ display: 'flex', gap: '8px', paddingTop: '8px' }}>
       <div style={{ width: '50%' }}>
         <div>Search result</div>
         <SearchResult {...props.countriesResult} />

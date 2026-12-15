@@ -38,7 +38,7 @@ describe('fetchTemperature', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith(
       'https://api.open-meteo.com/v1/forecast?' +
-        'latitude=1&longitude=2&current=temperature_2m&temperature_unit=fahrenheit',
+        'latitude=1&longitude=2&current=temperature_2m,weather_code&temperature_unit=fahrenheit',
     );
   });
 

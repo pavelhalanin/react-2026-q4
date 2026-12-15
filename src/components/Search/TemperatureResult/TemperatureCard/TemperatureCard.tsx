@@ -4,7 +4,7 @@ import styles from './TemperatureCard.module.css';
 import { InfoAlert } from '../../../Alert/InfoAlert/InfoAlert';
 import { getCountryImageSrc } from '../../../../core/api/countries/getCountryImageSrc';
 import { CountryRow } from '../../CountrySearchCard/CountryRow/CountryRow';
-import { CountryGeoRow } from '../../CountrySearchCard/CountryGeoRow/CountryGeoRow';
+import { GeoButton } from '../../CountrySearchCard/GeoButton/GeoButton';
 import { SaveLocationButton } from './SaveLocationButton/SaveLocationButton';
 
 export const TemperatureCard = (): ReactNode => {
@@ -36,17 +36,16 @@ export const TemperatureCard = (): ReactNode => {
                 value={data.current.temperature_2m}
                 postValue={data.current_units.temperature_2m}
               />
-              <CountryGeoRow
-                title="Geolocation"
-                latitude={data.latitude}
-                longitude={data.longitude}
-              />
+
               <CountryRow title="Elevation" value={data.elevation} />
               <CountryRow title="Timezone" value={data.timezone} />
               <CountryRow title="Time" value={data.current.time} />
             </tbody>
           </table>
-          <SaveLocationButton countryData={country} temperatureData={data} />
+          <div className="d-flex gap-2">
+            <SaveLocationButton countryData={country} temperatureData={data} />
+            <GeoButton latitude={data.latitude} longitude={data.longitude} />
+          </div>
         </div>
       </div>
     </InfoAlert>

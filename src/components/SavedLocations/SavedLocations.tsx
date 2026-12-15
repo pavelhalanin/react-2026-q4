@@ -3,6 +3,8 @@ import { useSavedLocationState } from '../../state/savedLocation/savedLocation';
 import { InfoAlert } from '../Alert/InfoAlert/InfoAlert';
 import styles from './SaveLocations.module.css';
 import { TrashIcon } from '../../icons/TrashIcon';
+import { GeoButton } from '../Search/CountrySearchCard/GeoButton/GeoButton';
+import { WeatherCode } from '../WeatherCode/WeatherCode';
 
 export const SavedLocations = (): ReactNode => {
   const { savedLocations, removeSavedLocation } = useSavedLocationState();
@@ -18,22 +20,31 @@ export const SavedLocations = (): ReactNode => {
   return (
     <div className={styles.saved_location__cards}>
       {savedLocations.map((e) => {
+        const { label, icon } = WeatherCode(e.weather?.code);
         return (
           <div key={e.id} className={styles.saved_location__card}>
-            <div style={{ color: 'gray' }}>ID = {e.id}</div>
-            <div>{e.name}</div>
-            <div>
-              {e.weather?.tempC} {e.units === 'metric' ? '°C' : '°F'}
+            <div className="d-flex gap-2 justify-content-between">
+              <div className="d-flex gap-2">
+                {icon}
+                {label}
+              </div>
+              <div>{e.name}</div>
+              <div style={{ fontSize: '1.4em' }}>
+                {e.weather?.tempC} {e.units === 'metric' ? '°C' : '°F'}
+              </div>
             </div>
-            <button
-              className="btn btn-sm btn-danger d-flex justify-content-center align-items-center "
-              onClick={() => removeSavedLocation(e.id)}
-            >
-              <span className="d-flex align-items-center gap-1">
-                <TrashIcon />
-                Remove location
-              </span>
-            </button>
+            <div className="d-flex gap-2">
+              <button
+                className="btn btn-sm btn-danger d-flex justify-content-center align-items-center "
+                onClick={() => removeSavedLocation(e.id)}
+              >
+                <span className="d-flex align-items-center gap-1">
+                  <TrashIcon />
+                  Remove location
+                </span>
+              </button>
+              <GeoButton latitude={e.latitude} longitude={e.longitude} />
+            </div>
           </div>
         );
       })}

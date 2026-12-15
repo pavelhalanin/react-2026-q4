@@ -10,11 +10,13 @@ export interface TemperatureDto {
     time: string;
     interval: string;
     temperature_2m: string;
+    weather_code: string;
   };
   current: {
     time: string;
     interval: number;
     temperature_2m: number;
+    weather_code: number;
   };
 }
 

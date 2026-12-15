@@ -10,7 +10,7 @@ export const fetchTemperature = async (
     [
       `latitude=${encodeURIComponent(latitude)}`,
       `longitude=${encodeURIComponent(longitude)}`,
-      `current=temperature_2m`,
+      `current=temperature_2m,weather_code`,
       `temperature_unit=${encodeURIComponent(temperatureType)}`,
     ].join('&');
 
