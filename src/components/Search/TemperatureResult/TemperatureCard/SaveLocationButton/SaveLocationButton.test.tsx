@@ -42,7 +42,7 @@ describe('SaveLocationButton', () => {
   it('renders a button with the "Save location" label', () => {
     render(<SaveLocationButton temperatureData={temperatureData} countryData={countryData} />);
 
-    const button = screen.getByRole('button', { name: /save location/i });
+    const button = screen.getByRole('button', { name: /save location/iu });
     expect(button).toBeInTheDocument();
     expect(button).toHaveClass('btn', 'btn-sm', 'btn-success');
   });
@@ -56,7 +56,7 @@ describe('SaveLocationButton', () => {
   it('calls addSavedLocation with the provided data on click', () => {
     render(<SaveLocationButton temperatureData={temperatureData} countryData={countryData} />);
 
-    const button = screen.getByRole('button', { name: /save location/i });
+    const button = screen.getByRole('button', { name: /save location/iu });
     fireEvent.click(button);
 
     expect(mockAddSavedLocation).toHaveBeenCalledTimes(1);
@@ -72,7 +72,7 @@ describe('SaveLocationButton', () => {
   it('does not call removeSavedLocation on click', () => {
     render(<SaveLocationButton temperatureData={temperatureData} countryData={countryData} />);
 
-    fireEvent.click(screen.getByRole('button', { name: /save location/i }));
+    fireEvent.click(screen.getByRole('button', { name: /save location/iu }));
 
     expect(mockRemoveSavedLocation).not.toHaveBeenCalled();
   });
