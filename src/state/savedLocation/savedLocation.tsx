@@ -64,7 +64,7 @@ export const SavedLocationStateProvider = (props: SavedLocationProviderPropsDto)
 
   const addSavedLocation = (temperatureData: TemperatureDto, countryData: CountryDto): void => {
     const data = getData(temperatureData, countryData);
-    const newArray = [...savedLocations, data];
+    const newArray = [data, ...savedLocations];
     setSavedLocations(newArray);
     setItem(newArray);
   };

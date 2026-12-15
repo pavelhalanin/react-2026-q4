@@ -5,6 +5,7 @@ import type { TemperatureDto } from '../../../../core/api/temperatures/temperatu
 import type { CountryDto } from '../../../../core/api/countries/countries.dto';
 import { useUnitState } from '../../../../state/unit/useUnitState';
 import { getTemperatureUnitByTypeUnit } from '../../../../core/api/temperatures/getTemperatureUnitByTypeUnit';
+import { BinocularsFillIcon } from '../../../../icons/BinocularsFillIcon';
 
 interface CountrySearchTemperatureButtonDto {
   country: CountryDto;
@@ -50,7 +51,10 @@ export const CountrySearchTemperatureButton = (
 
   return (
     <button className="btn btn-sm btn-primary" onClick={() => startFetchTemperature()}>
-      Show temperature
+      <span className="d-flex align-items-center gap-1">
+        <BinocularsFillIcon />
+        Show temperature
+      </span>
     </button>
   );
 };

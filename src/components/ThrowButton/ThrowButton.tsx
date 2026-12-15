@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { RadioactiveIcon } from '../../icons/RadioactiveIcon';
 
 export default function ThrowButton(): ReactNode {
   const [isThrow, setIsThrow] = useState<boolean>(false);
@@ -13,7 +14,10 @@ export default function ThrowButton(): ReactNode {
 
   return (
     <button className="btn btn-danger" onClick={() => generateErrorBoundary()}>
-      Generate error boundary
+      <span className="d-flex align-items-center gap-2">
+        <RadioactiveIcon />
+        Generate error boundary
+      </span>
     </button>
   );
 }

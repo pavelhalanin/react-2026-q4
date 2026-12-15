@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { DangerAlert } from '../Alert/DangerAlert/DangerAlert';
+import { ArrowRepeatIcon } from '../../icons/ArrowRepeatIcon';
 
 interface ErrorBoundaryDto {
   children: ReactNode;
@@ -46,7 +47,10 @@ export default class ErrorBoundary extends Component<ErrorBoundaryDto, ErrorBoun
           {this.state.errorBoundary}
           <div style={{ paddingTop: '8px' }}>
             <button className="btn btn-sm btn-warning" onClick={this.handleReset}>
-              Try again
+              <span className="d-flex align-items-center gap-2">
+                <ArrowRepeatIcon />
+                Try again
+              </span>
             </button>
           </div>
         </DangerAlert>

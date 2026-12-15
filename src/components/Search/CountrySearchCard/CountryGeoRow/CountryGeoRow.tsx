@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { getFormatedGeoText } from '../../../../core/api/countries/getFormatedGeoText';
 import { getMapHref } from '../../../../core/api/countries/getMapHref';
 import styles from './CountryGeoRow.module.css';
+import { GeoAltIcon } from '../../../../icons/GeoAltIcon';
 
 interface CountriyGeoRowDto {
   title: string;
@@ -18,6 +19,7 @@ export const CountryGeoRow = (props: CountriyGeoRowDto): ReactNode => {
     <tr>
       <td>{props.title}:</td>
       <td className={styles.country_geo}>
+        <GeoAltIcon />
         <a target="_blank" href={getMapHref(props.latitude, props.longitude)}>
           {getFormatedGeoText(props.latitude, props.longitude)}
         </a>

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useSavedLocationState } from '../../state/savedLocation/savedLocation';
 import { InfoAlert } from '../Alert/InfoAlert/InfoAlert';
 import styles from './SaveLocations.module.css';
+import { TrashIcon } from '../../icons/TrashIcon';
 
 export const SavedLocations = (): ReactNode => {
   const { savedLocations, removeSavedLocation } = useSavedLocationState();
@@ -24,8 +25,14 @@ export const SavedLocations = (): ReactNode => {
             <div>
               {e.weather?.tempC} {e.units === 'metric' ? '°C' : '°F'}
             </div>
-            <button className="btn btn-sm btn-danger" onClick={() => removeSavedLocation(e.id)}>
-              Remove saved location
+            <button
+              className="btn btn-sm btn-danger d-flex justify-content-center align-items-center "
+              onClick={() => removeSavedLocation(e.id)}
+            >
+              <span className="d-flex align-items-center gap-1">
+                <TrashIcon />
+                Remove location
+              </span>
             </button>
           </div>
         );
