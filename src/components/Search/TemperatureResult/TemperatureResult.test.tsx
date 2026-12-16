@@ -91,4 +91,11 @@ describe('TemperatureResult', () => {
 
     expect(screen.getByTestId('temperature-card')).toBeInTheDocument();
   });
+
+  it('renders nothing when data is null', () => {
+    mockState({ data: null, selectedCountry: country });
+    const { container } = render(<TemperatureResult />);
+
+    expect(container).toBeEmptyDOMElement();
+  });
 });
