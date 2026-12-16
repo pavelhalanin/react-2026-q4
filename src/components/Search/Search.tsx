@@ -1,4 +1,4 @@
-import { useCallback, useEffect, type ReactNode, type SubmitEvent } from 'react';
+import { useCallback, useEffect, useRef, type ReactNode, type SubmitEvent } from 'react';
 import type { CountryFetchResultDto } from '../../core/api/countries/countries.dto';
 import { fetchCountries } from '../../core/api/countries/fetchCountries';
 import { SearchResult } from './SearchResult/SearchResult';
@@ -15,11 +15,12 @@ import { useSearchState } from '../../state/search/useSearchState';
 export const Search = (): ReactNode => {
   const { countriesResult, patchCountriesResult } = useCountriesResult();
   const { searchState: search, updateSearchState } = useSearchState();
+  const hasRunRef = useRef(false);
 
-  const runSearch = useCallback(
+  const searchCountries = useCallback(
     async (query: string): Promise<void> => {
+      patchCountriesResult({ search: query, error: null, isLoading: true });
       try {
-        patchCountriesResult({ search: query, error: null, isLoading: true });
         await sleep(1000);
         const data = (await fetchCountries(query)) as CountryFetchResultDto;
         patchCountriesResult({ search: query, error: null, isLoading: false, data: data.results });
@@ -30,45 +31,57 @@ export const Search = (): ReactNode => {
     [patchCountriesResult],
   );
 
-  const initRun = (): void => {
-    if (search) {
-      runSearch(search);
-    }
-  };
-
   useEffect(() => {
-    initRun();
-  }, []);
+    if (hasRunRef.current) return;
+    hasRunRef.current = true;
+    void searchCountries(search);
+  }, [search, searchCountries]);
 
   const onSubmit = async (event: SubmitEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
-
     if (search.length === 0) {
       patchCountriesResult({ search, error: null, isLoading: false, data: [] });
       return;
     }
-
-    await runSearch(search);
+    await searchCountries(search);
   };
 
+  return (
+    <SearchHtml
+      onSubmit={onSubmit}
+      countriesResult={countriesResult}
+      search={search}
+      updateSearchState={updateSearchState}
+    />
+  );
+};
+
+interface SearchHtmlPropsDto {
+  onSubmit: (event: SubmitEvent<HTMLFormElement>) => Promise<void>;
+  search: string;
+  countriesResult: CountriesResultDto;
+  updateSearchState: (newValue: string) => void;
+}
+
+const SearchHtml = (props: SearchHtmlPropsDto): ReactNode => {
   return (
     <div>
       <div style={{ paddingBottom: '8px' }}>
         <ThrowButton />
         <UnitSelect />
       </div>
-      <form onSubmit={onSubmit}>
+      <form onSubmit={props.onSubmit}>
         <input
           type="search"
           className={styles.input}
-          value={search}
-          onChange={(event) => updateSearchState(event.target.value)}
+          value={props.search}
+          onChange={(event) => props.updateSearchState(event.target.value)}
         />
       </form>
       <div style={{ marginTop: '4px' }}>
         <TemperatureResult />
       </div>
-      <SearhBottomPart countriesResult={countriesResult} />
+      <SearhBottomPart countriesResult={props.countriesResult} />
     </div>
   );
 };
