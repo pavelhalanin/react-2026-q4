@@ -5,6 +5,8 @@ import userEvent from '@testing-library/user-event';
 import { Search } from './Search';
 import { fetchCountries } from '../../core/api/countries/fetchCountries';
 import { sleep } from '../../core/sleep/sleep';
+import { useCountriesResult } from '../../state/countries/CountriesState';
+import type { CountriesResultDto } from './Search.dto';
 
 vi.mock('../../core/api/countries/fetchCountries', () => ({
   fetchCountries: vi.fn(),
@@ -35,7 +37,10 @@ vi.mock('../SavedLocations/SavedLocations', () => ({
 }));
 
 vi.mock('../../state/search/useSearchState', () => ({
-  useSearchState: (): { searchState: string; updateSearchState: (v: string) => void } => {
+  useSearchState: (): {
+    searchState: string;
+    updateSearchState: (v: string) => void;
+  } => {
     const [searchState, setSearchState] = useState('');
     return {
       searchState,
@@ -44,11 +49,28 @@ vi.mock('../../state/search/useSearchState', () => ({
   },
 }));
 
+vi.mock('../../state/countries/CountriesState', () => ({
+  useCountriesResult: vi.fn(),
+}));
+
 const mockedFetchCountries = vi.mocked(fetchCountries);
 const mockedSleep = vi.mocked(sleep);
+const mockedUseCountriesResult = vi.mocked(useCountriesResult);
+
+const createCountriesResult = (): CountriesResultDto => ({
+  search: '',
+  error: null,
+  isLoading: false,
+  data: [],
+});
 
 beforeEach(() => {
   vi.clearAllMocks();
+  mockedUseCountriesResult.mockReturnValue({
+    countriesResult: createCountriesResult(),
+    setCountriesResult: vi.fn(),
+    patchCountriesResult: vi.fn(),
+  });
 });
 
 describe('Search', () => {
@@ -132,7 +154,8 @@ describe('Search', () => {
       expect(mockedFetchCountries).toHaveBeenCalledTimes(1);
     });
 
-    await user.click(screen.getByRole('searchbox'));
+    const input = screen.getByRole('searchbox');
+    await user.click(input);
     await user.keyboard('{Enter}');
 
     expect(mockedFetchCountries).toHaveBeenCalledTimes(1);
@@ -147,5 +170,80 @@ describe('Search', () => {
       expect(mockedSleep).toHaveBeenCalledWith(1000);
     });
     expect(mockedFetchCountries).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not abort the submit signal before fetchCountries resolves', async () => {
+    let capturedSignal: AbortSignal | undefined;
+    mockedFetchCountries.mockImplementation((_query, signal) => {
+      capturedSignal = signal;
+      return Promise.resolve({ results: [] });
+    });
+    const user = userEvent.setup();
+
+    render(<Search />);
+    await waitFor(() => {
+      expect(mockedFetchCountries).toHaveBeenCalled();
+    });
+
+    const input = screen.getByRole('searchbox');
+    await user.type(input, 'Belarus{Enter}');
+
+    await waitFor(() => {
+      expect(capturedSignal).toBeDefined();
+    });
+
+    expect(capturedSignal).toBeInstanceOf(AbortSignal);
+    expect(capturedSignal?.aborted).toBe(false);
+  });
+
+  it('returns early on AbortError without patching error state', async () => {
+    const patchCountriesResult = vi.fn();
+    mockedUseCountriesResult.mockReturnValue({
+      countriesResult: createCountriesResult(),
+      setCountriesResult: vi.fn(),
+      patchCountriesResult,
+    });
+
+    const abortError = new DOMException('Aborted', 'AbortError');
+    mockedFetchCountries.mockRejectedValue(abortError);
+
+    render(<Search />);
+
+    await waitFor(() => {
+      expect(mockedFetchCountries).toHaveBeenCalledTimes(1);
+    });
+
+    expect(patchCountriesResult).toHaveBeenNthCalledWith(1, {
+      search: '',
+      error: null,
+      isLoading: true,
+    });
+
+    const errorCalls = patchCountriesResult.mock.calls.filter(
+      (call) => call[0]?.error !== null && call[0]?.error !== undefined,
+    );
+    expect(errorCalls).toHaveLength(0);
+  });
+
+  it('patches error state on a regular error', async () => {
+    const patchCountriesResult = vi.fn();
+    mockedUseCountriesResult.mockReturnValue({
+      countriesResult: createCountriesResult(),
+      setCountriesResult: vi.fn(),
+      patchCountriesResult,
+    });
+
+    mockedFetchCountries.mockRejectedValue(new Error('Network failed'));
+
+    render(<Search />);
+
+    await waitFor(() => {
+      expect(patchCountriesResult).toHaveBeenCalledWith(
+        expect.objectContaining({
+          error: 'Error: Network failed',
+          isLoading: false,
+        }),
+      );
+    });
   });
 });
