@@ -15,7 +15,7 @@ export interface SavedCountry {
   error?: string;
 }
 
-interface SavedCountryState {
+export interface SavedCountryState {
   list: Array<SavedCountry>;
 }
 
@@ -32,7 +32,7 @@ type SavedCountriesAction =
 
 const initialState: SavedCountryState = { list: [] };
 
-function savedCountriesReducer(
+export function savedCountriesReducer(
   state: SavedCountryState,
   action: SavedCountriesAction,
 ): SavedCountryState {
@@ -77,9 +77,6 @@ function savedCountriesReducer(
           p.id === action.payload.id ? { ...p, status: 'error', error: action.payload.error } : p,
         ),
       };
-
-    default:
-      return state;
   }
 }
 
