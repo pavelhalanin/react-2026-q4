@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, type ReactNode, type SubmitEvent } from 'react';
+import { useCallback, useEffect, type ReactNode, type SubmitEvent } from 'react';
 import type { CountryFetchResultDto } from '../../core/api/countries/countries.dto';
 import { fetchCountries } from '../../core/api/countries/fetchCountries';
 import { SearchResult } from './SearchResult/SearchResult';
@@ -15,16 +15,16 @@ import { useSearchState } from '../../state/search/useSearchState';
 export const Search = (): ReactNode => {
   const { countriesResult, patchCountriesResult } = useCountriesResult();
   const { searchState: search, updateSearchState } = useSearchState();
-  const hasRunRef = useRef(false);
 
   const searchCountries = useCallback(
-    async (query: string): Promise<void> => {
+    async (query: string, controller: AbortSignal): Promise<void> => {
       patchCountriesResult({ search: query, error: null, isLoading: true });
       try {
         await sleep(1000);
-        const data = (await fetchCountries(query)) as CountryFetchResultDto;
+        const data = (await fetchCountries(query, controller)) as CountryFetchResultDto;
         patchCountriesResult({ search: query, error: null, isLoading: false, data: data.results });
       } catch (exception) {
+        if (exception instanceof DOMException && exception.name === 'AbortError') return;
         patchCountriesResult({ error: String(exception), isLoading: false });
       }
     },
@@ -32,9 +32,10 @@ export const Search = (): ReactNode => {
   );
 
   useEffect(() => {
-    if (hasRunRef.current) return;
-    hasRunRef.current = true;
-    void searchCountries(search);
+    const controller = new AbortController();
+    const signal = controller.signal;
+    void searchCountries(search, signal);
+    return (): void => controller.abort();
   }, [search, searchCountries]);
 
   const onSubmit = async (event: SubmitEvent<HTMLFormElement>): Promise<void> => {
@@ -43,7 +44,8 @@ export const Search = (): ReactNode => {
       patchCountriesResult({ search, error: null, isLoading: false, data: [] });
       return;
     }
-    await searchCountries(search);
+    const controller = new AbortController();
+    await searchCountries(search, controller.signal);
   };
 
   return (

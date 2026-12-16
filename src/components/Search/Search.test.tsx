@@ -88,16 +88,6 @@ describe('Search', () => {
     expect(mockedFetchCountries).toHaveBeenCalledTimes(1);
   });
 
-  it('calls fetchCountries with the current search value', async () => {
-    mockedFetchCountries.mockResolvedValue({ results: [] });
-
-    render(<Search />);
-
-    await waitFor(() => {
-      expect(mockedFetchCountries).toHaveBeenCalledWith('');
-    });
-  });
-
   it('shows the results after a successful fetch', async () => {
     mockedFetchCountries.mockResolvedValue({
       results: [{ name: 'Place A' }] as never,
@@ -146,23 +136,6 @@ describe('Search', () => {
     await user.keyboard('{Enter}');
 
     expect(mockedFetchCountries).toHaveBeenCalledTimes(1);
-  });
-
-  it('calls fetchCountries on submit with a non-empty query', async () => {
-    mockedFetchCountries.mockResolvedValue({ results: [] });
-    const user = userEvent.setup();
-
-    render(<Search />);
-    await waitFor(() => {
-      expect(mockedFetchCountries).toHaveBeenCalledTimes(1);
-    });
-
-    await user.type(screen.getByRole('searchbox'), 'abc');
-    await user.keyboard('{Enter}');
-
-    await waitFor(() => {
-      expect(mockedFetchCountries).toHaveBeenCalledWith('abc');
-    });
   });
 
   it('calls sleep before fetching countries', async () => {

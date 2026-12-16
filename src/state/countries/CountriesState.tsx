@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { CountriesResultDto } from '../../components/Search/Search.dto';
 
 interface UseCountriesResultDto {
@@ -15,8 +15,9 @@ export const useCountriesResult = (): UseCountriesResultDto => {
     data: [],
   });
 
-  const patchCountriesResult = (next: Partial<CountriesResultDto>): void =>
-    setCountriesResult((prev) => ({ ...prev, ...next }));
+  const patchCountriesResult = useCallback((patch: Partial<CountriesResultDto>) => {
+    setCountriesResult((prev) => ({ ...prev, ...patch }));
+  }, []);
 
   return { countriesResult, setCountriesResult, patchCountriesResult };
 };
