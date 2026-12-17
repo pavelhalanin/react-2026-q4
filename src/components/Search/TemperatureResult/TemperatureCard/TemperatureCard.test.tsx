@@ -21,6 +21,7 @@ vi.mock('../../../../state/savedLocation/savedLocation', () => ({
   useSavedLocationState: (): SavedLocationContextValue => ({
     savedLocations: [],
     addSavedLocation: vi.fn(),
+    refetch: vi.fn(),
     removeSavedLocation: vi.fn(),
   }),
 }));

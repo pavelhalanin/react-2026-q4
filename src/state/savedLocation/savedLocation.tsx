@@ -3,6 +3,7 @@ import type { Unit } from '../unit/useUnitState';
 import type { CountryDto } from '../../core/api/countries/countries.dto';
 import type { TemperatureDto } from '../../core/api/temperatures/temperature.dto';
 import { useLocalStorage } from '../../hook/useLocalStorage/useLocalStorage';
+import { fetchTemperature } from '../../core/api/temperatures/fetchTemperature';
 
 interface SavedLocationStateDto {
   id: string;
@@ -23,6 +24,7 @@ export interface SavedLocationContextValue {
   savedLocations: Array<SavedLocationStateDto>;
   addSavedLocation: (temperatureData: TemperatureDto, countryData: CountryDto) => void;
   removeSavedLocation: (id: string) => void;
+  refetch: (id: string) => Promise<void>;
 }
 
 const SavedLocationContext = createContext<SavedLocationContextValue | null>(null);
@@ -75,9 +77,66 @@ export const SavedLocationStateProvider = (props: SavedLocationProviderPropsDto)
     setItem(newArray);
   };
 
+  const refetch = async (id: string): Promise<void> => {
+    const elements = savedLocations.filter((e) => e.id === id);
+    const otherElements = savedLocations.filter((e) => e.id !== id);
+    if (elements.length === 0) {
+      return;
+    }
+    const element = elements[0];
+
+    try {
+      const newArray2: Array<SavedLocationStateDto> = [
+        {
+          ...element,
+          status: 'loading',
+          error: undefined,
+        },
+        ...otherElements,
+      ];
+      setSavedLocations(newArray2);
+      setItem(newArray2);
+
+      const rawData = await fetchTemperature(
+        element.latitude,
+        element.longitude,
+        element.units === 'imperial' ? 'fahrenheit' : 'celsius',
+      );
+      const data = rawData as TemperatureDto;
+
+      const w: SavedLocationStateDto['weather'] = {
+        tempC: data.current.temperature_2m,
+        code: data.current.weather_code,
+        fetchedAt: Date.now(),
+      };
+      const newArray: Array<SavedLocationStateDto> = [
+        {
+          ...element,
+          weather: w,
+          status: 'success',
+          error: undefined,
+        },
+        ...otherElements,
+      ];
+      setSavedLocations(newArray);
+      setItem(newArray);
+    } catch (exception) {
+      const newArray: Array<SavedLocationStateDto> = [
+        {
+          ...element,
+          status: 'error',
+          error: `${exception}`,
+        },
+        ...otherElements,
+      ];
+      setSavedLocations(newArray);
+      setItem(newArray);
+    }
+  };
+
   return (
     <SavedLocationContext.Provider
-      value={{ savedLocations, addSavedLocation, removeSavedLocation }}
+      value={{ savedLocations, addSavedLocation, removeSavedLocation, refetch }}
     >
       {props.children}
     </SavedLocationContext.Provider>

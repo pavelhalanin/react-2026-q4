@@ -35,6 +35,7 @@ describe('SaveLocationButton', () => {
     mockedUseSavedLocationState.mockReturnValue({
       addSavedLocation: mockAddSavedLocation,
       savedLocations: [],
+      refetch: vi.fn(),
       removeSavedLocation: mockRemoveSavedLocation,
     });
   });

@@ -5,9 +5,10 @@ import styles from './SaveLocations.module.css';
 import { TrashIcon } from '../../icons/TrashIcon';
 import { GeoButton } from '../Search/CountrySearchCard/GeoButton/GeoButton';
 import { WeatherCode } from '../WeatherCode/WeatherCode';
+import { DangerAlert } from '../Alert/DangerAlert/DangerAlert';
 
 export const SavedLocations = (): ReactNode => {
-  const { savedLocations, removeSavedLocation } = useSavedLocationState();
+  const { savedLocations, removeSavedLocation, refetch } = useSavedLocationState();
 
   if (savedLocations.length === 0) {
     return (
@@ -20,6 +21,23 @@ export const SavedLocations = (): ReactNode => {
   return (
     <div className={styles.saved_location__cards}>
       {savedLocations.map((e) => {
+        if (e.error) {
+          return (
+            <DangerAlert key={e.id}>
+              {e.error}
+              <div>
+                <button className="btn btn-sm btn-warning" onClick={() => refetch(e.id)}>
+                  Update
+                </button>
+              </div>
+            </DangerAlert>
+          );
+        }
+
+        if (e.status === 'loading') {
+          return <InfoAlert key={e.id}>loading</InfoAlert>;
+        }
+
         const { label, icon } = WeatherCode(e.weather?.code);
         return (
           <div key={e.id} className={styles.saved_location__card}>
@@ -44,6 +62,9 @@ export const SavedLocations = (): ReactNode => {
                 </span>
               </button>
               <GeoButton latitude={e.latitude} longitude={e.longitude} />
+              <button className="btn btn-sm btn-warning" onClick={() => refetch(e.id)}>
+                Update
+              </button>
             </div>
           </div>
         );
