@@ -1,3 +1,12 @@
+import { Search } from './components/Search/Search';
+import './App.css';
+import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
+import type { ReactNode } from 'react';
+import { TemperatureStateProvider } from './state/temperature/TemperatureState';
+import { UnitStateProvider } from './state/unit/useUnitState';
+import { SavedLocationStateProvider } from './state/savedLocation/savedLocation';
+import { SearchStateProvider } from './state/search/useSearchState';
+
 /**
  * Placeholder starting point.
  *
@@ -6,15 +15,18 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
-export function App() {
+export function App(): ReactNode {
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <ErrorBoundary>
+      <TemperatureStateProvider>
+        <UnitStateProvider>
+          <SavedLocationStateProvider>
+            <SearchStateProvider>
+              <Search />
+            </SearchStateProvider>
+          </SavedLocationStateProvider>
+        </UnitStateProvider>
+      </TemperatureStateProvider>
+    </ErrorBoundary>
   );
 }

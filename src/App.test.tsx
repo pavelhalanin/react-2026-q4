@@ -1,11 +1,22 @@
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { App } from './App';
+import type { ReactNode } from 'react';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see TASK.md, Feature 8).
+vi.mock('./components/Search/Search', () => ({
+  Search: (): ReactNode => <div data-testid="search">Search</div>,
+}));
+
+vi.mock('./components/ErrorBoundary/ErrorBoundary', () => ({
+  default: ({ children }: { children: ReactNode }): ReactNode => (
+    <div data-testid="error-boundary">{children}</div>
+  ),
+}));
+
 describe('App', () => {
-  it('renders the starting heading', () => {
+  it('renders the Search component', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: /weather dashboard/iu })).toBeInTheDocument();
+
+    expect(screen.getByTestId('search')).toBeInTheDocument();
   });
 });

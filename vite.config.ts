@@ -20,6 +20,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   test: {
+    pool: 'vmThreads',
     globals: true,
     environment: 'jsdom',
     setupFiles: './vitest.setup.ts',
@@ -34,6 +35,7 @@ export default defineConfig({
         functions: 50,
         lines: 80,
       },
+      include: ['src/**/*.{js,jsx,ts,tsx}'],
       exclude: ['src/main.tsx', 'src/vite-env.d.ts', '**/*.config.*', '**/*.test.{ts,tsx}'],
     },
   },
