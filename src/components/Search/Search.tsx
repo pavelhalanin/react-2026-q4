@@ -72,13 +72,19 @@ const SearchHtml = (props: SearchHtmlPropsDto): ReactNode => {
         <ThrowButton />
         <UnitSelect />
       </div>
-      <form onSubmit={props.onSubmit}>
+      <form onSubmit={props.onSubmit} className="d-flex">
         <input
           type="search"
           className={styles.input}
           value={props.search}
           onChange={(event) => props.updateSearchState(event.target.value)}
         />
+        <button
+          className="btn btn-success"
+          style={{ borderTopLeftRadius: 0, borderBottomLeftRadius: 0 }}
+        >
+          Search
+        </button>
       </form>
       <div style={{ marginTop: '4px' }}>
         <TemperatureResult />
