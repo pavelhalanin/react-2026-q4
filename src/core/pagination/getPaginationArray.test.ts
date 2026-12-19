@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { getPaginationArray } from './getPaginationArray';
 
 describe('getPaginationArray', () => {
-  it('shows pages around current page when in the middle', async () => {
+  it('shows pages around current page when in the middle', () => {
     [
       { lastPage: 42, currentPage: 8, result: [6, 7, 8, 9, 10] },
       { lastPage: 42, currentPage: 9, result: [7, 8, 9, 10, 11] },
@@ -12,7 +12,7 @@ describe('getPaginationArray', () => {
     });
   });
 
-  it('shows first pages when current page is out of range below', async () => {
+  it('shows first pages when current page is out of range below', () => {
     const result = [1, 2, 3, 4, 5];
     [
       { lastPage: 42, currentPage: -100, result },
@@ -23,7 +23,7 @@ describe('getPaginationArray', () => {
     });
   });
 
-  it('shows last pages when current page is out of range above', async () => {
+  it('shows last pages when current page is out of range above', () => {
     [
       { lastPage: 42, currentPage: 38, result: [36, 37, 38, 39, 40] },
       { lastPage: 42, currentPage: 39, result: [37, 38, 39, 40, 41] },
