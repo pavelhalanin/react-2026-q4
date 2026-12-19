@@ -1,3 +1,11 @@
-export const needChangeCharactersHref = (_page?: number): boolean => {
-  throw new Error('Not implemented');
+export const needChangeCharactersHref = (page?: number): boolean => {
+  if (isNaN(Number(page))) {
+    return true;
+  }
+
+  if (Number(page) < 1) {
+    return true;
+  }
+
+  return false;
 };
