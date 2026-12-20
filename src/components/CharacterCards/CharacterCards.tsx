@@ -16,9 +16,14 @@ export const CharacterCards = (): ReactNode => {
     return <InfoAlert>Loading {characters.currentPage} page</InfoAlert>;
   }
 
-  const lastPage = characters.data.data.characters.info.pages;
+  const lastPage = Number(characters.data.data.characters.info.pages);
   const currentPage = characters.currentPage;
   const array = characters.data.data.characters.results;
+
+  if (array.length === 0) {
+    return <InfoAlert>Nothing found for the entered query</InfoAlert>;
+  }
+
   return (
     <>
       <div>

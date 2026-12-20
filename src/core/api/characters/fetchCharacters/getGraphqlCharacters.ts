@@ -1,7 +1,8 @@
-export const getGraphqlCharacters = (page: number): string => {
+export const getGraphqlCharacters = (page: number, search?: string): string => {
+  const name = String(search || '').replaceAll(`"`, `\\"`);
   return `
     query GetCharacters {
-      characters(page: ${page}) {
+      characters(page: ${page}, filter: {name: "${name}"}) {
         info {
           count
           pages

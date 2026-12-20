@@ -4,14 +4,20 @@ import { CharactersPaginationLink } from './CharactersPaginationLink/CharactersP
 import styles from './CharactersPagination.module.css';
 import { CharactersNextPageButton } from './CharactersNextPageButton/CharactersNextPageButton';
 
-export const CharactersPagination = (): ReactNode => {
-  const lastPage = 42;
+interface CharactersPaginationProps {
+  lastPage: number;
+}
+
+export const CharactersPagination = (props: CharactersPaginationProps): ReactNode => {
+  if (props.lastPage < 1) {
+    return null;
+  }
 
   return (
     <div className={styles.pagination__block}>
       <CharactersPrevPageButton />
-      <CharactersPaginationLink lastPage={lastPage} />
-      <CharactersNextPageButton lastPage={lastPage} />
+      <CharactersPaginationLink lastPage={props.lastPage} />
+      <CharactersNextPageButton lastPage={props.lastPage} />
     </div>
   );
 };

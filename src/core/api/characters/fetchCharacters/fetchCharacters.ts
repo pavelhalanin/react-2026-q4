@@ -3,9 +3,10 @@ import { getGraphqlCharacters } from './getGraphqlCharacters';
 
 export const fetchCharacters = async (
   page: number,
+  search: string,
   signal: AbortSignal,
 ): Promise<fetchCharactersDto> => {
-  const graphql = getGraphqlCharacters(page);
+  const graphql = getGraphqlCharacters(page, search);
 
   const url = 'https://rickandmortyapi.graphcdn.app/';
   const response = await fetch(url, {

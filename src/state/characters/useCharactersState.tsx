@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
 import type { CharacterStateDto } from '../../core/api/characters/Character.dto';
 
 export interface CharactersContextValue {
@@ -32,9 +32,9 @@ export const CharactersStateProvider = (props: CharacterStateProviderProps): Rea
     },
   });
 
-  const patchCharacters = (patch: Partial<CharacterStateDto>) => {
+  const patchCharacters = useCallback((patch: Partial<CharacterStateDto>) => {
     setCharacters((prev) => ({ ...prev, ...patch }));
-  };
+  }, []);
 
   return (
     <CharactersContext.Provider value={{ characters, patchCharacters }}>
