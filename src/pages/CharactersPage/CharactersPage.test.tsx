@@ -24,12 +24,20 @@ vi.mock('../../core/pagination/getCharactersHref', () => ({
   getCharactersHref: vi.fn(),
 }));
 
-vi.mock('../../components/CharactersPagination/CharactersPagination', () => ({
-  CharactersPagination: () => <div data-testid="pagination" />,
-}));
-
-vi.mock('../../components/CharacterCards/CharacterCards', () => ({
-  CharacterCards: () => <div data-testid="cards" />,
+vi.mock('../../components/CharacterPageContent/CharacterPageContent', () => ({
+  CharacterPageContent: ({
+    lastPage,
+    setSearch,
+  }: {
+    lastPage: number;
+    setSearch: (value: string) => void;
+  }) => (
+    <div data-testid="page-content" data-last-page={lastPage}>
+      <button data-testid="set-search" onClick={() => setSearch('rick')}>
+        set search
+      </button>
+    </div>
+  ),
 }));
 
 const mockedUseCharactersState = vi.mocked(useCharactersState);
@@ -39,11 +47,11 @@ const mockedGetCharactersHref = vi.mocked(getCharactersHref);
 
 const patchCharacters = vi.fn();
 
-const createFetchResponse = (): FetchCharacterResponseDto =>
+const createFetchResponse = (pages = 1): FetchCharacterResponseDto =>
   ({
     data: {
       characters: {
-        info: { count: 1, pages: 1, next: null, prev: null },
+        info: { count: 1, pages, next: null, prev: null },
         results: [],
       },
     },
@@ -53,9 +61,8 @@ const renderWithRouter = (initialEntries: string[] = ['/characters/1']) =>
   render(
     <MemoryRouter initialEntries={initialEntries}>
       <Routes>
-        <Route path="/characters/:page" element={<CharactersPage />}>
-          <Route path="/characters/:page/:details" element={<div>Details</div>} />
-        </Route>
+        <Route path="/characters/:page" element={<CharactersPage />} />
+        <Route path="/characters/:page/:details" element={<CharactersPage />} />
       </Routes>
     </MemoryRouter>,
   );
@@ -74,8 +81,19 @@ describe('CharactersPage', () => {
     mockedFetchCharacters.mockResolvedValue(createFetchResponse());
   });
 
-  it('patches state with data on successful fetch', async () => {
-    const response = createFetchResponse();
+  it('calls fetchCharacters with page, empty search and AbortSignal on mount', async () => {
+    renderWithRouter(['/characters/3']);
+
+    await waitFor(() => expect(mockedFetchCharacters).toHaveBeenCalled());
+
+    const [page, search, signal] = mockedFetchCharacters.mock.calls[0];
+    expect(page).toBe(3);
+    expect(search).toBe('');
+    expect(signal).toBeInstanceOf(AbortSignal);
+  });
+
+  it('patches state with loading and then data on successful fetch', async () => {
+    const response = createFetchResponse(5);
     mockedFetchCharacters.mockResolvedValue(response);
 
     renderWithRouter(['/characters/1']);
@@ -87,6 +105,9 @@ describe('CharactersPage', () => {
         currentPage: 1,
         data: response,
       }),
+    );
+    expect(patchCharacters).toHaveBeenCalledWith(
+      expect.objectContaining({ isLoading: true, currentPage: 1, error: null }),
     );
   });
 
@@ -122,11 +143,23 @@ describe('CharactersPage', () => {
     const { unmount } = renderWithRouter(['/characters/1']);
     await waitFor(() => expect(mockedFetchCharacters).toHaveBeenCalled());
 
-    const signal = mockedFetchCharacters.mock.calls[0][1];
+    const signal = mockedFetchCharacters.mock.calls[0][2];
     expect(signal.aborted).toBe(false);
 
     unmount();
     expect(signal.aborted).toBe(true);
+  });
+
+  it('restarts fetch when search changes', async () => {
+    renderWithRouter(['/characters/1']);
+    await waitFor(() => expect(mockedFetchCharacters).toHaveBeenCalledTimes(1));
+
+    screen.getByTestId('set-search').click();
+
+    await waitFor(() => expect(mockedFetchCharacters).toHaveBeenCalledTimes(2));
+    const [page, search] = mockedFetchCharacters.mock.calls[1];
+    expect(page).toBe(1);
+    expect(search).toBe('rick');
   });
 
   it('redirects preserving details param', () => {
@@ -138,29 +171,13 @@ describe('CharactersPage', () => {
     expect(mockedGetCharactersHref).toHaveBeenCalledWith(1, 42);
   });
 
-  it('renders pagination, cards and outlet when page is valid', () => {
+  it('renders CharacterPageContent with lastPage from response', async () => {
+    mockedFetchCharacters.mockResolvedValue(createFetchResponse(7));
+
     renderWithRouter(['/characters/1']);
 
-    expect(screen.getByTestId('pagination')).toBeInTheDocument();
-    expect(screen.getByTestId('cards')).toBeInTheDocument();
-  });
-
-  it('renders details outlet when details param present', () => {
-    renderWithRouter(['/characters/1/42']);
-
-    expect(screen.getByText('Details')).toBeInTheDocument();
-  });
-
-  it('marks cards and details blocks as open when details is present', () => {
-    const { container } = renderWithRouter(['/characters/1/42']);
-
-    const blocks = container.querySelectorAll('[data-open]');
-    expect(blocks.length).toBe(2);
-  });
-
-  it('does not mark blocks as open when details is absent', () => {
-    const { container } = renderWithRouter(['/characters/1']);
-
-    expect(container.querySelectorAll('[data-open]')).toHaveLength(0);
+    await waitFor(() =>
+      expect(screen.getByTestId('page-content')).toHaveAttribute('data-last-page', '7'),
+    );
   });
 });

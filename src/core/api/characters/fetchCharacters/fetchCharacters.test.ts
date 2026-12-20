@@ -28,6 +28,8 @@ describe('fetchCharacters', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    fetchMock.mockReset();
+    mockedGetGraphqlCharacters.mockReset();
     vi.stubGlobal('fetch', fetchMock);
   });
 
@@ -40,7 +42,7 @@ describe('fetchCharacters', () => {
     fetchMock.mockResolvedValue(createSuccessResponse({ data: { characters: {} } }));
 
     const signal = createAbortSignal();
-    await fetchCharacters(3, signal);
+    await fetchCharacters(3, 'rick', signal);
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith('https://rickandmortyapi.graphcdn.app/', {
@@ -53,13 +55,13 @@ describe('fetchCharacters', () => {
     });
   });
 
-  it('calls getGraphqlCharacters with the given page', async () => {
+  it('calls getGraphqlCharacters with the given page and search', async () => {
     mockedGetGraphqlCharacters.mockReturnValue('query');
     fetchMock.mockResolvedValue(createSuccessResponse({}));
 
-    await fetchCharacters(7, createAbortSignal());
+    await fetchCharacters(7, 'morty', createAbortSignal());
 
-    expect(mockedGetGraphqlCharacters).toHaveBeenCalledWith(7);
+    expect(mockedGetGraphqlCharacters).toHaveBeenCalledWith(7, 'morty');
   });
 
   it('returns parsed json data on 200 response', async () => {
@@ -75,7 +77,7 @@ describe('fetchCharacters', () => {
     mockedGetGraphqlCharacters.mockReturnValue('1');
     fetchMock.mockResolvedValue(createSuccessResponse(responseBody));
 
-    const result = await fetchCharacters(1, createAbortSignal());
+    const result = await fetchCharacters(1, '', createAbortSignal());
 
     expect(result).toEqual(responseBody);
   });
@@ -84,7 +86,7 @@ describe('fetchCharacters', () => {
     mockedGetGraphqlCharacters.mockReturnValue('1');
     fetchMock.mockResolvedValue(createErrorResponse(500));
 
-    await expect(fetchCharacters(1, createAbortSignal())).rejects.toThrow('500');
+    await expect(fetchCharacters(1, '', createAbortSignal())).rejects.toThrow('500');
   });
 
   it('throws for various non 200 statuses', async () => {
@@ -93,7 +95,7 @@ describe('fetchCharacters', () => {
     for (const status of [400, 401, 403, 404, 500, 502, 503]) {
       fetchMock.mockResolvedValueOnce(createErrorResponse(status));
 
-      await expect(fetchCharacters(1, createAbortSignal())).rejects.toThrow(String(status));
+      await expect(fetchCharacters(1, '', createAbortSignal())).rejects.toThrow(String(status));
     }
   });
 
@@ -102,7 +104,7 @@ describe('fetchCharacters', () => {
     mockedGetGraphqlCharacters.mockReturnValue('1');
     fetchMock.mockResolvedValue(createSuccessResponse({}));
 
-    await fetchCharacters(1, controller.signal);
+    await fetchCharacters(1, '', controller.signal);
 
     expect(fetchMock).toHaveBeenCalledWith(
       expect.any(String),
@@ -114,6 +116,6 @@ describe('fetchCharacters', () => {
     mockedGetGraphqlCharacters.mockReturnValue('1');
     fetchMock.mockRejectedValue(new Error('Network failure'));
 
-    await expect(fetchCharacters(1, createAbortSignal())).rejects.toThrow('Network failure');
+    await expect(fetchCharacters(1, '', createAbortSignal())).rejects.toThrow('Network failure');
   });
 });

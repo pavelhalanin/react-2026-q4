@@ -109,4 +109,28 @@ describe('CharacterCards', () => {
 
     expect(screen.getByText(/Current page: 2 of 5/u)).toBeInTheDocument();
   });
+
+  it('renders "nothing found" alert when results array is empty', () => {
+    mockedUseCharactersState.mockReturnValue({
+      characters: {
+        currentPage: 1,
+        error: null,
+        isLoading: false,
+        data: {
+          data: {
+            characters: {
+              info: { count: 0, pages: 0, next: null, prev: null },
+              results: [],
+            },
+          },
+        },
+      },
+    } as never);
+
+    renderComponent();
+
+    const alert = screen.getByTestId('info-alert');
+    expect(alert).toBeInTheDocument();
+    expect(alert).toHaveTextContent('Nothing found for the entered query');
+  });
 });
