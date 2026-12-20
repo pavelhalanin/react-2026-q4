@@ -21,7 +21,7 @@ describe('router', () => {
     vi.resetModules();
   });
 
-  it('uses createBrowserRouter when VITE_ROUTER_TYPE is not hash', async () => {
+  it('uses createBrowserRouter when VITE_ROUTER_TYPE is browser', async () => {
     vi.stubEnv('VITE_ROUTER_TYPE', 'browser');
 
     const { router } = await import('./router');
@@ -41,12 +41,13 @@ describe('router', () => {
     expect(router).toBe('hash-router');
   });
 
-  it('uses createBrowserRouter when VITE_ROUTER_TYPE is undefined', async () => {
+  it('uses createHashRouter when VITE_ROUTER_TYPE is undefined', async () => {
     vi.stubEnv('VITE_ROUTER_TYPE', '');
 
     const { router } = await import('./router');
 
-    expect(mockCreateBrowserRouter).toHaveBeenCalledWith(routesConfig);
-    expect(router).toBe('browser-router');
+    expect(mockCreateHashRouter).toHaveBeenCalledWith(routesConfig);
+    expect(mockCreateBrowserRouter).not.toHaveBeenCalled();
+    expect(router).toBe('hash-router');
   });
 });
