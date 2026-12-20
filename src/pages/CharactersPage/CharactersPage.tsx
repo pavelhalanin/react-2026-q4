@@ -1,9 +1,17 @@
 import type { ReactNode } from 'react';
-import { Link, Outlet, useParams } from 'react-router-dom';
-import { getPaginationArray } from '../../core/pagination/getPaginationArray';
+import { Navigate, Outlet, useParams } from 'react-router-dom';
+import { getCharactersHref } from '../../core/pagination/getCharactersHref';
+import { CharactersPagination } from '../../components/CharactersPagination/CharactersPagination';
+import { getCurrentPage } from '../../core/pagination/getCurrentPage';
 
 export const CharactersPage = (): ReactNode => {
   const { page, details } = useParams();
+
+  const currentPage = getCurrentPage(page);
+
+  if (Number(page) !== Number(currentPage)) {
+    return <Navigate to={getCharactersHref(currentPage, Number(details))} replace />;
+  }
 
   return (
     <div>
@@ -13,13 +21,7 @@ export const CharactersPage = (): ReactNode => {
           <div>
             page=({page}) details=({details})
           </div>
-          {getPaginationArray(42, Number(page)).map((e) => {
-            return (
-              <div key={e}>
-                <Link to={`/characters/${e}`}>{e}</Link>
-              </div>
-            );
-          })}
+          <CharactersPagination />
         </div>
         <div
           style={{

@@ -1,7 +1,7 @@
 import { createRoutesFromElements, Navigate, Route } from 'react-router-dom';
 import RootOutletLayout from '../outlet/RootOutletLayout/RootOutletLayout';
-import { AboutPage } from '../../pages/Error404Page/Error404Page';
-import { Error404Page } from '../../pages/AboutPage/AboutPage';
+import { AboutPage } from '../../pages/AboutPage/AboutPage';
+import { Error404Page } from '../../pages/Error404Page/Error404Page';
 import { CharactersPage } from '../../pages/CharactersPage/CharactersPage';
 import CharacterDetailsOutletLayout from '../outlet/CharacterDetailsOutletLayout/CharacterDetailsOutletLayout';
 

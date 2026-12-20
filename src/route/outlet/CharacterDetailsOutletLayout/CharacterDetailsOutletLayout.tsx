@@ -2,11 +2,7 @@ import type { ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
 
 export default function CharacterDetailsOutletLayout(): ReactNode {
-  const { page, details } = useParams();
+  const { details } = useParams();
 
-  return (
-    <div>
-      page=({page}) details=({details})
-    </div>
-  );
+  return <div>details=({details})</div>;
 }

@@ -4,9 +4,9 @@ import { Header } from '../../../components/Header/Header';
 
 export default function RootOutletLayout(): ReactNode {
   return (
-    <div>
+    <>
       <Header />
       <Outlet />
-    </div>
+    </>
   );
 }

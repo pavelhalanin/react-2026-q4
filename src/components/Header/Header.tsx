@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import styles from './Header.module.css';
 
 const menu = [
   { title: 'Home', href: '/' },
@@ -10,7 +11,7 @@ const menu = [
 
 export const Header = (): ReactNode => {
   return (
-    <header>
+    <header className={styles.header}>
       <nav>
         <ul>
           {menu.map((e) => {

@@ -1,0 +1,23 @@
+.header > nav > ul {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+
+  & > li {
+    list-style-type: none;
+    & > a {
+      border: 1px solid #06c;
+      padding: 8px;
+      display: flex;
+      border-radius: 4px;
+      text-decoration: none;
+      color: #06c;
+      transition: all 0.2s ease;
+      &:hover {
+        background-color: #06c;
+        color: white;
+      }
+    }
+  }
+}
