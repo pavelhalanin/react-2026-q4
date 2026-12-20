@@ -1,94 +1,50 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, act } from '@testing-library/react';
+import { render, act } from '@testing-library/react';
+import { useEffect } from 'react';
 import { CharactersStateProvider, useCharactersState } from './useCharactersState';
-import type { CharacterDto } from '../../core/api/characters/Character.dto';
 
-const makeCharacter = (id: string): CharacterDto => ({
-  id,
-  name: `Character ${id}`,
-  status: 'unknown',
-  species: 'human',
-  type: '',
-  gender: 'unknown',
-  origin: { name: 'unknown', dimension: null },
-  location: { name: 'unknown' },
-  image: '',
-});
+const TestComponent = ({
+  onRender,
+}: {
+  onRender: (value: ReturnType<typeof useCharactersState>) => void;
+}) => {
+  const value = useCharactersState();
+  useEffect(() => {
+    onRender(value);
+  });
+  return <div data-testid="consumer" />;
+};
 
-const CharactersElement = () => {
-  const { characters, updateCharacters } = useCharactersState();
-
-  return (
-    <div>
-      <div data-testid="count">{characters.length}</div>
-      <div data-testid="names">{characters.map((c) => c.name).join(',')}</div>
-      <button onClick={() => updateCharacters([makeCharacter('1'), makeCharacter('2')])}>
-        update
-      </button>
-    </div>
-  );
+const NoProviderComponent = () => {
+  useCharactersState();
+  return null;
 };
 
 describe('CharactersStateProvider', () => {
-  it('provides an empty characters array by default', () => {
+  it('multiple patchCharacters calls accumulate', () => {
+    let captured: ReturnType<typeof useCharactersState> | null = null;
+
     render(
       <CharactersStateProvider>
-        <CharactersElement />
-      </CharactersStateProvider>,
-    );
-
-    expect(screen.getByTestId('count')).toHaveTextContent('0');
-    expect(screen.getByTestId('names')).toHaveTextContent('');
-  });
-
-  it('updates characters when updateCharacters is called', () => {
-    render(
-      <CharactersStateProvider>
-        <CharactersElement />
+        <TestComponent onRender={(v) => (captured = v)} />
       </CharactersStateProvider>,
     );
 
     act(() => {
-      screen.getByRole('button', { name: 'update' }).click();
+      captured!.patchCharacters({ isLoading: true, error: null });
+    });
+    act(() => {
+      captured!.patchCharacters({ isLoading: false, error: 'oops' });
     });
 
-    expect(screen.getByTestId('count')).toHaveTextContent('2');
-    expect(screen.getByTestId('names')).toHaveTextContent('Character 1,Character 2');
+    expect(captured!.characters.isLoading).toBe(false);
+    expect(captured!.characters.error).toBe('oops');
   });
 
-  it('replaces the previous characters array on update', () => {
-    const ReplacementConsumer = () => {
-      const { characters, updateCharacters } = useCharactersState();
-      return (
-        <div>
-          <div data-testid="names">{characters.map((c) => c.name).join(',')}</div>
-          <button onClick={() => updateCharacters([makeCharacter('10')])}>first</button>
-          <button onClick={() => updateCharacters([makeCharacter('20')])}>second</button>
-        </div>
-      );
-    };
-
-    render(
-      <CharactersStateProvider>
-        <ReplacementConsumer />
-      </CharactersStateProvider>,
-    );
-
-    act(() => {
-      screen.getByRole('button', { name: 'first' }).click();
-    });
-    expect(screen.getByTestId('names')).toHaveTextContent('Character 10');
-
-    act(() => {
-      screen.getByRole('button', { name: 'second' }).click();
-    });
-    expect(screen.getByTestId('names')).toHaveTextContent('Character 20');
-  });
-
-  it('throws when useCharactersState is used outside CharactersStateProvider', () => {
+  it('throws when used outside CharactersStateProvider', () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
-    expect(() => render(<CharactersElement />)).toThrow(
+    expect(() => render(<NoProviderComponent />)).toThrow(
       'useCharactersState must be used within CharactersStateProvider',
     );
 
