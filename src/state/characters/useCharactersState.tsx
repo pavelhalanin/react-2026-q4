@@ -8,11 +8,11 @@ export interface CharactersContextValue {
 
 const CharactersContext = createContext<CharactersContextValue | null>(null);
 
-interface CharacterStateProviderProps {
+interface CharactersStateProviderProps {
   children: ReactNode;
 }
 
-export const CharactersStateProvider = (props: CharacterStateProviderProps): ReactNode => {
+export const CharactersStateProvider = (props: CharactersStateProviderProps): ReactNode => {
   const [characters, setCharacters] = useState<CharacterStateDto>({
     currentPage: 1,
     error: null,
