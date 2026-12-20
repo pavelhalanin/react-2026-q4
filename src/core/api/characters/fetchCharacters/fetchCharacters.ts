@@ -1,37 +1,15 @@
 import type { fetchCharactersDto } from './fetchCharacters.dto';
+import { getGraphqlCharacters } from './getGraphqlCharacters';
 
-export const fetchCharacters = async (page: number): Promise<fetchCharactersDto> => {
-  const graphql = `
-    query GetCharacters {
-      characters(page: ${page}) {
-        info {
-          count
-          pages
-          next
-          prev
-        }
-        results {
-          id
-          name
-          status
-          species
-          type
-          gender
-          origin {
-            name
-            dimension
-          }
-          location {
-            name
-          }
-          image
-        }
-      }
-    }
-  `;
+export const fetchCharacters = async (
+  page: number,
+  signal: AbortSignal,
+): Promise<fetchCharactersDto> => {
+  const graphql = getGraphqlCharacters(page);
 
   const url = 'https://rickandmortyapi.graphcdn.app/';
   const response = await fetch(url, {
+    signal,
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

@@ -1,0 +1,32 @@
+.card {
+  border: 1px solid #06c;
+  padding: 8px;
+  border-radius: 8px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  width: 100px;
+  height: 140px;
+
+  text-decoration: none;
+  color: #06c;
+  overflow: hidden;
+}
+
+.card__image_block {
+  width: 100px;
+  height: 100px;
+  & > img {
+    max-width: 100px;
+    max-height: 100px;
+    width: auto;
+    height: auto;
+    border-radius: 4px;
+  }
+}
+
+.card__name_block {
+  text-align: center;
+}

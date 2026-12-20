@@ -1,9 +1,9 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
-import type { CharacterDto } from '../../core/api/characters/Character.dto';
+import type { CharacterStateDto } from '../../core/api/characters/Character.dto';
 
 export interface CharactersContextValue {
-  characters: Array<CharacterDto>;
-  updateCharacters: (newValue: Array<CharacterDto>) => void;
+  characters: CharacterStateDto;
+  patchCharacters: (newValue: Partial<CharacterStateDto>) => void;
 }
 
 const CharactersContext = createContext<CharactersContextValue | null>(null);
@@ -13,14 +13,31 @@ interface CharacterStateProviderProps {
 }
 
 export const CharactersStateProvider = (props: CharacterStateProviderProps): ReactNode => {
-  const [characters, setCharacters] = useState<Array<CharacterDto>>([]);
+  const [characters, setCharacters] = useState<CharacterStateDto>({
+    currentPage: 1,
+    error: null,
+    isLoading: false,
+    data: {
+      data: {
+        characters: {
+          info: {
+            count: null,
+            next: null,
+            pages: null,
+            prev: null,
+          },
+          results: [],
+        },
+      },
+    },
+  });
 
-  const updateCharacters = (newValue: Array<CharacterDto>): void => {
-    setCharacters(() => newValue);
+  const patchCharacters = (patch: Partial<CharacterStateDto>) => {
+    setCharacters((prev) => ({ ...prev, ...patch }));
   };
 
   return (
-    <CharactersContext.Provider value={{ characters, updateCharacters }}>
+    <CharactersContext.Provider value={{ characters, patchCharacters }}>
       {props.children}
     </CharactersContext.Provider>
   );

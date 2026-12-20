@@ -1,0 +1,32 @@
+.character_page__content {
+  display: flex;
+  height: calc(100vh - 80px);
+  gap: 8px;
+}
+
+.character_page__cards_block {
+  border: 1px solid #06c;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+
+  &[data-open] {
+    width: calc(100% - 300px);
+  }
+}
+
+.character_page__details_block {
+  border: 1px solid #06c;
+  border-radius: 8px;
+  padding: 8px;
+  overflow-y: scroll;
+  width: 300px;
+  display: none;
+
+  &[data-open] {
+    display: block;
+  }
+}

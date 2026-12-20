@@ -7,8 +7,31 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 import type { ReactNode } from 'react';
-import AppRouterProvider from './route/AppRouterProvider/AppRouterProvider';
+import './App.css';
+import { CharactersStateProvider } from './state/characters/useCharactersState';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import RootOutletLayout from './route/outlet/RootOutletLayout/RootOutletLayout';
+import { CharactersPage } from './pages/CharactersPage/CharactersPage';
+import CharacterDetailsOutletLayout from './route/outlet/CharacterDetailsOutletLayout/CharacterDetailsOutletLayout';
+import { AboutPage } from './pages/AboutPage/AboutPage';
+import { Error404Page } from './pages/Error404Page/Error404Page';
 
 export const App = (): ReactNode => {
-  return <AppRouterProvider />;
+  return (
+    <CharactersStateProvider>
+      <HashRouter>
+        <Routes>
+          <Route path="/" element={<RootOutletLayout />}>
+            <Route path="/" element={<Navigate to={'/characters/1'} replace />} />
+            <Route path="/characters" element={<Navigate to={'/characters/1'} replace />} />
+            <Route path="/characters/:page" element={<CharactersPage />}>
+              <Route path="/characters/:page/:details" element={<CharacterDetailsOutletLayout />} />
+            </Route>
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="*" element={<Error404Page />} />
+          </Route>
+        </Routes>
+      </HashRouter>
+    </CharactersStateProvider>
+  );
 };
