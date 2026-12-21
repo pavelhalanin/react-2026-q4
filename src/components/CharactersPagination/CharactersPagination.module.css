@@ -1,0 +1,26 @@
+.pagination__block {
+  display: flex;
+  gap: 8px;
+
+  & > button {
+    border: 1px solid #06c;
+    border-radius: 4px;
+    background-color: #06c;
+    color: white;
+    transition: all 0.2s ease;
+    cursor: pointer;
+
+    &:hover {
+      border-color: rgb(0, 79, 158);
+      background-color: rgb(0, 79, 158);
+      color: white;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      background-color: #06c;
+      color: white;
+      cursor: not-allowed;
+    }
+  }
+}

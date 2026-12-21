@@ -1,0 +1,9 @@
+.cards {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+
+  overflow-y: scroll;
+}
