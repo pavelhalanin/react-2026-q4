@@ -1,0 +1,14 @@
+.about_page__title {
+  color: #06c;
+  font-size: 2em;
+  text-align: center;
+}
+
+.about_page__content {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.about_page__image_block {
+  text-align: center;
+}
