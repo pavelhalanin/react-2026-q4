@@ -1,0 +1,29 @@
+.error_404__title {
+  color: #06c;
+  font-size: 2em;
+  text-align: center;
+}
+
+.error_404__image_blockError404Page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.error_404__image_blockError404Page svg {
+  fill: white;
+  max-width: 100px;
+  max-height: 100px;
+  width: 50%;
+  height: auto;
+}
+
+.error_404__content {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.error_404__center_button {
+  text-align: center;
+}
