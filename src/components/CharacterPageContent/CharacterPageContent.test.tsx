@@ -2,10 +2,10 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { CharacterPageContent } from './CharacterPageContent';
-import { useSetFirstPage } from '../../hook/useSetFirstPage/useSetFirstPage';
+import { useSearch } from '../../hook/useSearch/useSearch';
 
-vi.mock('../../hook/useSetFirstPage/useSetFirstPage', () => ({
-  useSetFirstPage: vi.fn(),
+vi.mock('../../hook/useSearch/useSearch', () => ({
+  useSearch: vi.fn(),
 }));
 
 vi.mock('../CharactersPagination/CharactersPagination', () => ({
@@ -18,19 +18,19 @@ vi.mock('../CharacterCards/CharacterCards', () => ({
   CharacterCards: () => <div data-testid="cards" />,
 }));
 
-const mockedUseSetFirstPage = vi.mocked(useSetFirstPage);
+const mockedUseSearch = vi.mocked(useSearch);
 
-const setFirstPage = vi.fn();
 const setSearch = vi.fn();
+
+const mockUseSearch = (search = '') => {
+  mockedUseSearch.mockReturnValue({ search, setSearch });
+};
 
 const renderComponent = (initialEntries: string[] = ['/characters/1']) =>
   render(
     <MemoryRouter initialEntries={initialEntries}>
       <Routes>
-        <Route
-          path="/characters/:page"
-          element={<CharacterPageContent lastPage={5} setSearch={setSearch} />}
-        >
+        <Route path="/characters/:page" element={<CharacterPageContent lastPage={5} />}>
           <Route path=":details" element={<div data-testid="outlet">Details</div>} />
         </Route>
       </Routes>
@@ -40,7 +40,7 @@ const renderComponent = (initialEntries: string[] = ['/characters/1']) =>
 describe('CharacterPageContent', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockedUseSetFirstPage.mockReturnValue({ setFirstPage });
+    mockUseSearch('');
   });
 
   it('renders pagination with lastPage prop', () => {
@@ -73,7 +73,7 @@ describe('CharacterPageContent', () => {
     expect(container.querySelectorAll('[data-open]')).toHaveLength(0);
   });
 
-  it('calls setSearch and setFirstPage on form submit with entered value', () => {
+  it('calls setSearch with entered value on form submit', () => {
     const { container } = renderComponent();
 
     const input = container.querySelector('input[name="search"]') as HTMLInputElement;
@@ -84,7 +84,6 @@ describe('CharacterPageContent', () => {
 
     expect(setSearch).toHaveBeenCalledTimes(1);
     expect(setSearch).toHaveBeenCalledWith('rick');
-    expect(setFirstPage).toHaveBeenCalledTimes(1);
   });
 
   it('calls setSearch with empty string when input is empty', () => {
@@ -94,42 +93,26 @@ describe('CharacterPageContent', () => {
     fireEvent.submit(form);
 
     expect(setSearch).toHaveBeenCalledWith('');
-    expect(setFirstPage).toHaveBeenCalledTimes(1);
-  });
-
-  it('calls setFirstPage after setSearch', () => {
-    const { container } = renderComponent();
-    const order: string[] = [];
-
-    setSearch.mockImplementation(() => order.push('setSearch'));
-    setFirstPage.mockImplementation(() => order.push('setFirstPage'));
-
-    const input = container.querySelector('input[name="search"]') as HTMLInputElement;
-    fireEvent.change(input, { target: { value: 'morty' } });
-    fireEvent.submit(container.querySelector('form') as HTMLFormElement);
-
-    expect(order).toEqual(['setSearch', 'setFirstPage']);
-  });
-
-  it('does not navigate away on submit (preventDefault)', () => {
-    renderComponent();
-    const before = window.location.pathname;
-
-    const form = document.querySelector('form') as HTMLFormElement;
-    fireEvent.submit(form);
-
-    expect(window.location.pathname).toBe(before);
   });
 
   it('calls setSearch with empty string when search field is missing', () => {
     const { container } = renderComponent();
 
     const form = container.querySelector('form') as HTMLFormElement;
-
     form.querySelector('input[name="search"]')?.remove();
 
     fireEvent.submit(form);
 
     expect(setSearch).toHaveBeenCalledWith('');
+  });
+
+  it('prevents default form submission', () => {
+    const { container } = renderComponent();
+
+    const form = container.querySelector('form') as HTMLFormElement;
+    const event = new Event('submit', { bubbles: true, cancelable: true });
+    form.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
   });
 });
