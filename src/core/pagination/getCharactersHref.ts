@@ -1,12 +1,24 @@
-export const getCharactersHref = (page?: number, details?: number): string => {
-  let p: number = page || 1;
+interface getCharactersHrefParams {
+  page?: number;
+  details?: number;
+  search?: string;
+}
+
+export const getCharactersHref = (params: getCharactersHrefParams): string => {
+  let p: number = params.page || 1;
   if (p < 1) {
     p = 1;
   }
 
-  if (details) {
-    return `/characters/${p}/${details}`;
+  let url: string = `/characters/${p}`;
+
+  if (params.details) {
+    url += `/${params.details}`;
   }
 
-  return `/characters/${p}`;
+  if (params.search) {
+    url += `?search=${params.search}`;
+  }
+
+  return url;
 };

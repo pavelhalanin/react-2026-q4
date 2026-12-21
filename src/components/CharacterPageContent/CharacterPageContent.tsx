@@ -1,18 +1,17 @@
 import { Outlet, useParams } from 'react-router-dom';
 import styles from './CharacterPageContent.module.css';
-import { useSetFirstPage } from '../../hook/useSetFirstPage/useSetFirstPage';
 import type { ReactNode } from 'react';
 import { CharactersPagination } from '../CharactersPagination/CharactersPagination';
 import { CharacterCards } from '../CharacterCards/CharacterCards';
+import { useSearch } from '../../hook/useSearch/useSearch';
 
 interface CharacterPageContentProps {
   lastPage: number;
-  setSearch: (newValue: string) => void;
 }
 
 export const CharacterPageContent = (props: CharacterPageContentProps): ReactNode => {
   const { details } = useParams();
-  const { setFirstPage } = useSetFirstPage();
+  const { setSearch } = useSearch();
 
   return (
     <div className={styles.character_page__content}>
@@ -21,8 +20,7 @@ export const CharacterPageContent = (props: CharacterPageContentProps): ReactNod
           onSubmit={(event) => {
             event.preventDefault();
             const formData = new FormData(event.currentTarget);
-            props.setSearch(String(formData.get('search') ?? ''));
-            setFirstPage();
+            setSearch(String(formData.get('search') ?? ''));
           }}
         >
           <input type="search" name="search" />

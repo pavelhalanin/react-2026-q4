@@ -6,11 +6,12 @@ import { useCharactersState } from '../../state/characters/useCharactersState';
 import { fetchCharacters } from '../../core/api/characters/fetchCharacters/fetchCharacters';
 import type { FetchCharacterResponseDto } from '../../core/api/characters/Character.dto';
 import { CharacterPageContent } from '../../components/CharacterPageContent/CharacterPageContent';
+import { useSearch } from '../../hook/useSearch/useSearch';
 
 export const CharactersPage = (): ReactNode => {
   const { page, details } = useParams();
   const { patchCharacters } = useCharactersState();
-  const [search, setSearch] = useState<string>('');
+  const { search } = useSearch();
   const [lastPage, setLastPage] = useState<number>(1);
 
   const currentPage = useMemo(() => getCurrentPage(page), [page]);
@@ -40,8 +41,13 @@ export const CharactersPage = (): ReactNode => {
   }, [currentPage, search, patchCharacters]);
 
   if (Number(page) !== Number(currentPage)) {
-    return <Navigate to={getCharactersHref(currentPage, Number(details))} replace />;
+    return (
+      <Navigate
+        to={getCharactersHref({ page: currentPage, details: Number(details), search })}
+        replace
+      />
+    );
   }
 
-  return <CharacterPageContent setSearch={setSearch} lastPage={lastPage} />;
+  return <CharacterPageContent lastPage={lastPage} />;
 };
