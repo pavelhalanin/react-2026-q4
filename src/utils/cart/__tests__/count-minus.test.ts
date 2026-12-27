@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countMinus } from '@/utils/cart/countMinus';
+import { countMinus } from '@/utils/cart/count-minus';
 
 describe('countMinus', () => {
   it('decrements a positive integer count', () => {

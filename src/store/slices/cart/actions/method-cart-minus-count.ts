@@ -1,4 +1,4 @@
-import { countMinus } from '@/utils/cart/countMinus';
+import { countMinus } from '@/utils/cart/count-minus';
 import type { CartSliceGet, CartSliceSet } from '@/store/slices/cart/types';
 import type { Product } from '@/utils/api/products/types';
 
