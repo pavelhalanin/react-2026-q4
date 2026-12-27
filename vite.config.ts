@@ -19,6 +19,7 @@ import { fileURLToPath, URL } from 'node:url';
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/react-2026-q4/state-management/',
   plugins: [react()],
   resolve: {
     alias: {
