@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import { useProductsAll, useCardActions } from '@/store/slices/products/hook';
-import { useProductsStore } from '@/store/slices/products/useProductsStore';
+import { useProductsAll, useProductsActions } from '@/store/slices/products/hook';
+import { useProductsStore } from '@/store/slices/products/use-products-store';
 
 describe('products hooks', () => {
   beforeEach(() => {
@@ -30,8 +30,8 @@ describe('products hooks', () => {
     expect(result.current.isLoading).toBe(true);
   });
 
-  it('useCardActions exposes all actions', () => {
-    const { result } = renderHook(() => useCardActions());
+  it('useProductsActions exposes all actions', () => {
+    const { result } = renderHook(() => useProductsActions());
     const keys = Object.keys(result.current);
 
     expect(keys).toHaveLength(4);

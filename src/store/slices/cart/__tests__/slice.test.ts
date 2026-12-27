@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mockCartItem } from '@/store/slices/cart/__mocks__/mock-cart-item.mock';
-import { mockProduct } from '@/store/slices/products/__mocks__/mockProduct.mock';
+import { mockProduct } from '@/store/slices/products/__mocks__/mock-product.mock';
 import { mockCartStore } from '@/store/slices/cart/__mocks__/mock-cart-store.mock';
 
 describe('createCartSlice', () => {

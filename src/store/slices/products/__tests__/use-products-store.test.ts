@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { useProductsStore } from '@/store/slices/products/useProductsStore';
+import { useProductsStore } from '@/store/slices/products/use-products-store';
 
 describe('useProductsStore', () => {
   it('initializes products state and actions', () => {

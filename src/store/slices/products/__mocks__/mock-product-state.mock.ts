@@ -1,6 +1,6 @@
 import type { ProductsSlice } from '@/store/slices/products/types';
 
-export const makeProductState = (
+export const mockProductState = (
   overrides: Partial<ProductsSlice['products']> = {},
 ): ProductsSlice => ({
   products: {

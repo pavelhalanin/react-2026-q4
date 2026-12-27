@@ -3,7 +3,7 @@ import type { CartSliceSet } from '@/store/slices/cart/types';
 import { mockCartState } from '@/store/slices/cart/__mocks__/mock-cart-state.mock';
 import { mockCartItem } from '@/store/slices/cart/__mocks__/mock-cart-item.mock';
 import { methodCartPlusCount } from '@/store/slices/cart/actions/method-cart-plus-count';
-import { mockProduct } from '@/store/slices/products/__mocks__/mockProduct.mock';
+import { mockProduct } from '@/store/slices/products/__mocks__/mock-product.mock';
 
 describe('methodCartPlusCount', () => {
   it('increments count for matching product', () => {

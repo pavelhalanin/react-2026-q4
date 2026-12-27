@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { mockProduct } from '@/store/slices/products/__mocks__/mockProduct.mock';
-import { createTestProductsStore } from '@/store/slices/products/__mocks__/createTestProductsStore.mock';
-import { mockFetchProducts } from '@/store/slices/products/__mocks__/mockFetchProducts.mock';
+import { mockProduct } from '@/store/slices/products/__mocks__/mock-product.mock';
+import { mockProductsStore } from '@/store/slices/products/__mocks__/mock-products-store.mock';
+import { mockFetchProducts } from '@/store/slices/products/__mocks__/mock-fetch-products.mock';
 
 vi.mock('@/utils/api/products/fetchProducts', () => ({
   fetchProducts: vi.fn(),
@@ -13,7 +13,7 @@ describe('products slice', () => {
   });
 
   it('initial state', () => {
-    const store = createTestProductsStore();
+    const store = mockProductsStore();
     expect(store.getState().products).toEqual({
       isLoading: false,
       error: null,
@@ -22,7 +22,7 @@ describe('products slice', () => {
   });
 
   it('setFetchStart sets isLoading and clears error', () => {
-    const store = createTestProductsStore();
+    const store = mockProductsStore();
     store.setState((s) => ({
       ...s,
       products: { ...s.products, error: 'old error' },
@@ -38,7 +38,7 @@ describe('products slice', () => {
   });
 
   it('setFetchEnd sets data and resets flags', () => {
-    const store = createTestProductsStore();
+    const store = mockProductsStore();
     store.getState().productsActions.setFetchStart();
     store.getState().productsActions.setFetchEnd([mockProduct(1)]);
 
@@ -50,7 +50,7 @@ describe('products slice', () => {
   });
 
   it('setFetchError sets error and stops loading', () => {
-    const store = createTestProductsStore();
+    const store = mockProductsStore();
     store.getState().productsActions.setFetchStart();
     store.getState().productsActions.setFetchError('boom');
 
@@ -63,7 +63,7 @@ describe('products slice', () => {
 
   it('fetchProducts success: start -> end', async () => {
     mockFetchProducts.mockResolvedValueOnce([mockProduct(1)]);
-    const store = createTestProductsStore();
+    const store = mockProductsStore();
 
     await store.getState().productsActions.fetchProducts();
 
@@ -77,7 +77,7 @@ describe('products slice', () => {
 
   it('fetchProducts error: sets error message', async () => {
     mockFetchProducts.mockRejectedValueOnce(new Error('network'));
-    const store = createTestProductsStore();
+    const store = mockProductsStore();
 
     await store.getState().productsActions.fetchProducts();
 
