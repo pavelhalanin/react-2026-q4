@@ -40,12 +40,12 @@ describe('products slice', () => {
   it('setFetchEnd sets data and resets flags', () => {
     const store = createTestProductsStore();
     store.getState().productsActions.setFetchStart();
-    store.getState().productsActions.setFetchEnd([mockProduct]);
+    store.getState().productsActions.setFetchEnd([mockProduct(1)]);
 
     expect(store.getState().products).toEqual({
       isLoading: false,
       error: null,
-      data: [mockProduct],
+      data: [mockProduct(1)],
     });
   });
 
@@ -62,7 +62,7 @@ describe('products slice', () => {
   });
 
   it('fetchProducts success: start -> end', async () => {
-    mockFetchProducts.mockResolvedValueOnce([mockProduct]);
+    mockFetchProducts.mockResolvedValueOnce([mockProduct(1)]);
     const store = createTestProductsStore();
 
     await store.getState().productsActions.fetchProducts();
@@ -71,7 +71,7 @@ describe('products slice', () => {
     expect(store.getState().products).toEqual({
       isLoading: false,
       error: null,
-      data: [mockProduct],
+      data: [mockProduct(1)],
     });
   });
 

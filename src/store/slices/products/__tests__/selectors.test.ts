@@ -5,11 +5,11 @@ import { mockProduct } from '@/store/slices/products/__mocks__/mockProduct.mock'
 
 describe('products selectors', () => {
   it('prouctsAllSelectors returns products fields', () => {
-    const state = makeProductState({ isLoading: true, error: 'err', data: [mockProduct] });
+    const state = makeProductState({ isLoading: true, error: 'err', data: [mockProduct(1)] });
     expect(prouctsAllSelectors(state)).toEqual({
       isLoading: true,
       error: 'err',
-      data: [mockProduct],
+      data: [mockProduct(1)],
     });
   });
 
