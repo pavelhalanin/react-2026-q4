@@ -1,4 +1,4 @@
-import { HttpStatus } from './types';
+import { HttpStatus } from '@/utils/api/types';
 
 export const apiFetch = async <T>(uri: string): Promise<T> => {
   const response = await fetch(uri);

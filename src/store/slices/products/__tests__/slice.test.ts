@@ -3,7 +3,7 @@ import { mockProduct } from '@/store/slices/products/__mocks__/mock-product.mock
 import { mockProductsStore } from '@/store/slices/products/__mocks__/mock-products-store.mock';
 import { mockFetchProducts } from '@/store/slices/products/__mocks__/mock-fetch-products.mock';
 
-vi.mock('@/utils/api/products/fetchProducts', () => ({
+vi.mock('@/utils/api/products/fetch-products', () => ({
   fetchProducts: vi.fn(),
 }));
 

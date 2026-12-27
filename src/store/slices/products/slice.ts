@@ -2,7 +2,7 @@ import { type StateCreator } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import type { ProductsSlice, ProductsState } from '@/store/slices/products/types';
 import type { Product } from '@/utils/api/products/types';
-import { fetchProducts } from '@/utils/api/products/fetchProducts';
+import { fetchProducts } from '@/utils/api/products/fetch-products';
 
 const initialState: ProductsState = {
   products: {
