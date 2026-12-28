@@ -4,6 +4,10 @@
   "tabWidth": 2,
   "trailingComma": "all",
   "printWidth": 100,
+  "sortImports": {
+    "newlinesBetween": true,
+    "groups": ["builtin", "external", "internal", ["parent", "sibling", "index"], "unknown"]
+  },
   "ignorePatterns": [
     "dist",
     "coverage",

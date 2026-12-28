@@ -1,3 +1,13 @@
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+
+import { ThemeContextProvider } from '@/context/theme/theme-context-provider';
+import { RootLayout } from '@/layout/root-layout/root-layout';
+import { AboutPage } from '@/pages/about/about-page';
+import { CartPage } from '@/pages/cart/cart-page';
+import { NotFoundPage } from '@/pages/not-found/not-found-page';
+import { ProductsPage } from '@/pages/products/products-page';
+import '@/App.css';
+
 /**
  * Placeholder starting point.
  *
@@ -8,13 +18,18 @@
  */
 export function App() {
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <ThemeContextProvider>
+      <HashRouter>
+        <Routes>
+          <Route path="/" element={<RootLayout />}>
+            <Route path="/" element={<Navigate to="/products" replace />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/products" element={<ProductsPage />} />
+            <Route path="/cart" element={<CartPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </HashRouter>
+    </ThemeContextProvider>
   );
 }

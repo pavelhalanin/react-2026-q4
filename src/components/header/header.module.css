@@ -1,0 +1,15 @@
+.wrapper {
+  display: flex;
+  justify-content: space-between;
+}
+
+.navigation {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+
+  & > li {
+    list-style-type: none;
+  }
+}

@@ -1,0 +1,12 @@
+.wrapper table {
+  border-collapse: collapse;
+
+  & th,
+  & td {
+    border: 1px solid #dee2e6;
+  }
+}
+
+.text_end {
+  text-align: end;
+}

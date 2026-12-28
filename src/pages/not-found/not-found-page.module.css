@@ -1,0 +1,28 @@
+.title {
+  color: var(--site-color);
+  font-size: 2em;
+  text-align: center;
+}
+
+.svg_block {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  & > svg {
+    fill: var(--site-color);
+    max-width: 100px;
+    max-height: 100px;
+    width: 50%;
+    height: auto;
+  }
+}
+
+.content {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.button_block {
+  text-align: center;
+}

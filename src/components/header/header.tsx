@@ -1,0 +1,30 @@
+import { NavLink } from 'react-router-dom';
+
+import styles from '@/components/header/header.module.css';
+import { ThemeToggle } from '@/components/theme-toggle/theme-toggle';
+
+const menu = [
+  { title: 'About', href: '/about' },
+  { title: 'Products', href: '/products' },
+  { title: 'Cart', href: '/cart' },
+  { title: '404', href: '/404' },
+];
+
+export const Header = () => {
+  return (
+    <nav className={styles.wrapper}>
+      <ul className={styles.navigation}>
+        {menu.map((e) => {
+          return (
+            <li key={e.href}>
+              <NavLink to={e.href} className="btn btn-primary">
+                {e.title}
+              </NavLink>
+            </li>
+          );
+        })}
+      </ul>
+      <ThemeToggle />
+    </nav>
+  );
+};

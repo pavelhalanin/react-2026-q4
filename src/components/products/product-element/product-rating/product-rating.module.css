@@ -1,0 +1,8 @@
+.wrapper {
+  display: flex;
+  gap: 4px;
+
+  & > svg {
+    color: var(--site-rating-color);
+  }
+}

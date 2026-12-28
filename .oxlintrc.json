@@ -16,6 +16,20 @@
     "react/exhaustive-deps": "warn",
     "react/react-in-jsx-scope": "off"
   },
+  "overrides": [
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "e2e/**/*.spec.ts"],
+      "rules": {
+        "max-lines-per-function": "off"
+      }
+    },
+    {
+      "files": ["**/e2e/**/*.ts", "**/e2e/**/*.tsx"],
+      "rules": {
+        "react/rules-of-hooks": "off"
+      }
+    }
+  ],
   "ignorePatterns": [
     "dist",
     "coverage",

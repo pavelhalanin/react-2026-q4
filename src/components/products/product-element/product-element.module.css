@@ -1,0 +1,35 @@
+.card {
+  width: 200px;
+  border: 1px solid var(--site-color);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.image_block {
+  width: 200px;
+  height: 200px;
+  background-color: rgba(0, 0, 0, 0.1);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  & > img {
+    max-width: 200px;
+    max-height: 200px;
+    width: auto;
+    height: auto;
+  }
+}
+
+.content {
+  width: calc(100% - 8px * 2);
+  padding: 8px;
+}
+
+.rating_and_const_block {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0 8px;
+}
