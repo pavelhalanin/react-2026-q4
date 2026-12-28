@@ -6,7 +6,9 @@ import styles from '@/layout/root-layout/root-layout.module.css';
 
 export const RootLayout = () => {
   const location = useLocation();
-  const showFooter = location.pathname.startsWith('/products');
+  const showFooter =
+    location.pathname.startsWith('/products') || location.pathname.startsWith('/cart');
+
   return (
     <div className={styles.wrapper}>
       <header className="content">
