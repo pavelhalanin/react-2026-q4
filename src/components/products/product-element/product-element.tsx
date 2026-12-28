@@ -12,7 +12,7 @@ export const ProductElement = (props: ProductElementProps) => {
   const product = props.data.product;
 
   return (
-    <div className={styles.card}>
+    <div className={styles.card} data-testid="product-card">
       <div className={styles.image_block}>
         <img src={product.image} alt="" />
       </div>
