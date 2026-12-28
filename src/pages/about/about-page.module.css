@@ -1,0 +1,14 @@
+.title {
+  color: var(--site-color);
+  font-size: 2em;
+  text-align: center;
+}
+
+.content {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.image_block {
+  text-align: center;
+}

@@ -4,6 +4,11 @@
   --rating-color: #ffa800;
 }
 
+a {
+  color: var(--site-color);
+  text-decoration: underline;
+}
+
 .btn {
   display: inline-block;
   font-weight: 400;
