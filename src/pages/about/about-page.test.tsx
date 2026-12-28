@@ -6,6 +6,6 @@ describe('AboutPage', () => {
   it('renders page content', () => {
     render(<AboutPage />);
 
-    expect(screen.getByText('about page')).toBeInTheDocument();
+    expect(screen.getByText('About page')).toBeInTheDocument();
   });
 });
