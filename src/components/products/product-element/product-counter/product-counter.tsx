@@ -14,7 +14,7 @@ export const ProductCounter = (props: ProductCounterProps) => {
   if (count === 0) {
     return (
       <div className={styles.wrapper_big_button}>
-        <button className="btn-success" onClick={() => plusCount(product)}>
+        <button className="btn btn-sm btn-success" onClick={() => plusCount(product)}>
           Add
         </button>
       </div>
@@ -24,7 +24,7 @@ export const ProductCounter = (props: ProductCounterProps) => {
   return (
     <div>
       <div className={styles.wrapper_big_button}>
-        <button className="btn-danger" onClick={() => removeItem(product.id)}>
+        <button className="btn btn-sm btn-danger" onClick={() => removeItem(product.id)}>
           Remove
         </button>
       </div>

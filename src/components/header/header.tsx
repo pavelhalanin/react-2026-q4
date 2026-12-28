@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 import styles from '@/components/header/header.module.css';
-import { ThemeToggle } from '../theme-toggle/theme-toggle';
+import { ThemeToggle } from '@/components/theme-toggle/theme-toggle';
 
 const menu = [
   { title: 'About', href: '/about' },
@@ -12,21 +12,19 @@ const menu = [
 
 export const Header = (): ReactNode => {
   return (
-    <header>
-      <nav className={styles.wrapper}>
-        <ul className={styles.navigation}>
-          {menu.map((e) => {
-            return (
-              <li key={e.href}>
-                <NavLink to={e.href} className={({ isActive }) => (isActive ? styles.active : '')}>
-                  {e.title}
-                </NavLink>
-              </li>
-            );
-          })}
-        </ul>
-        <ThemeToggle />
-      </nav>
-    </header>
+    <nav className={styles.wrapper}>
+      <ul className={styles.navigation}>
+        {menu.map((e) => {
+          return (
+            <li key={e.href}>
+              <NavLink to={e.href} className="btn btn-primary">
+                {e.title}
+              </NavLink>
+            </li>
+          );
+        })}
+      </ul>
+      <ThemeToggle />
+    </nav>
   );
 };

@@ -1,7 +1,6 @@
 .wrapper {
   display: flex;
   justify-content: space-between;
-  padding-bottom: 8px;
 }
 
 .navigation {
@@ -12,24 +11,5 @@
 
   & > li {
     list-style-type: none;
-    & > a {
-      border: 1px solid var(--site-color);
-      padding: 8px;
-      display: flex;
-      border-radius: 4px;
-      text-decoration: none;
-      color: var(--site-color);
-      transition: all 0.2s ease;
-
-      &.active {
-        background-color: var(--site-color);
-        color: var(--site-second-color);
-      }
-
-      &:hover {
-        background-color: var(--site-color);
-        color: var(--site-second-color);
-      }
-    }
   }
 }
