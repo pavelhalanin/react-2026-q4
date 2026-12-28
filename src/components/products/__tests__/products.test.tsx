@@ -3,21 +3,20 @@ import { render, screen } from '@testing-library/react';
 import { Products } from '@/components/products/products';
 import { mockProduct } from '@/store/slices/products/__mocks__/mock-product.mock';
 import { mockSetProductsState } from '@/components/products/__mocks__/mock-set-products-state.mock';
+import type { PropsWithChildren } from 'react';
 
 vi.mock('@/components/products/product-elements/product-elements', () => ({
   ProductElements: () => <div data-testid="product-elements" />,
 }));
 
 vi.mock('@/components/alert/danger-alert/danger-alert', () => ({
-  DangerAlert: ({ children }: { children: React.ReactNode }) => (
+  DangerAlert: ({ children }: PropsWithChildren) => (
     <div data-testid="danger-alert">{children}</div>
   ),
 }));
 
 vi.mock('@/components/alert/info-alert/info-alert', () => ({
-  InfoAlert: ({ children }: { children: React.ReactNode }) => (
-    <div data-testid="info-alert">{children}</div>
-  ),
+  InfoAlert: ({ children }: PropsWithChildren) => <div data-testid="info-alert">{children}</div>,
 }));
 
 describe('Products', () => {

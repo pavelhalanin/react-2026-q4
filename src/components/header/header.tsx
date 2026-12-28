@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 import styles from '@/components/header/header.module.css';
 import { ThemeToggle } from '@/components/theme-toggle/theme-toggle';
@@ -10,7 +9,7 @@ const menu = [
   { title: '404', href: '/404' },
 ];
 
-export const Header = (): ReactNode => {
+export const Header = () => {
   return (
     <nav className={styles.wrapper}>
       <ul className={styles.navigation}>
