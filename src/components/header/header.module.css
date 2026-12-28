@@ -1,9 +1,14 @@
-.header__ul {
+.wrapper {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 8px;
+}
+
+.navigation {
   margin: 0;
   padding: 0;
   display: flex;
   gap: 8px;
-  padding-bottom: 8px;
 
   & > li {
     list-style-type: none;

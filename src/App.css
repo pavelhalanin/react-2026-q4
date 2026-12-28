@@ -4,6 +4,16 @@
   --rating-color: #ffa800;
 }
 
+body {
+  background: white;
+  color: #171a1d;
+}
+
+body[data-theme='dark'] {
+  background-color: #080a0c;
+  color: #f1f2f3;
+}
+
 a {
   color: var(--site-color);
   text-decoration: underline;
@@ -31,6 +41,11 @@ a {
     background-color 0.15s ease-in-out,
     border-color 0.15s ease-in-out,
     box-shadow 0.15s ease-in-out;
+
+  &:disabled {
+    opacity: 0.65;
+    pointer-events: none;
+  }
 }
 
 .btn-sm {

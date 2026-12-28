@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 import styles from '@/components/header/header.module.css';
+import { ThemeToggle } from '../theme-toggle/theme-toggle';
 
 const menu = [
   { title: 'About', href: '/about' },
@@ -12,8 +13,8 @@ const menu = [
 export const Header = (): ReactNode => {
   return (
     <header>
-      <nav>
-        <ul className={styles.header__ul}>
+      <nav className={styles.wrapper}>
+        <ul className={styles.navigation}>
           {menu.map((e) => {
             return (
               <li key={e.href}>
@@ -24,6 +25,7 @@ export const Header = (): ReactNode => {
             );
           })}
         </ul>
+        <ThemeToggle />
       </nav>
     </header>
   );

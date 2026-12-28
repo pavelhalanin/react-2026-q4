@@ -4,6 +4,7 @@ import { AboutPage } from '@/pages/about/about-page';
 import { ProductsPage } from '@/pages/products/products-page';
 import { CartPage } from '@/pages/cart/cart-page';
 import { NotFoundPage } from '@/pages/not-found/not-found-page';
+import { ThemeContextProvider } from '@/context/theme/theme-context-provider';
 import '@/App.css';
 
 /**
@@ -16,16 +17,18 @@ import '@/App.css';
  */
 export function App() {
   return (
-    <HashRouter>
-      <Routes>
-        <Route path="/" element={<RootLayout />}>
-          <Route path="/" element={<Navigate to="/products" replace />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/products" element={<ProductsPage />} />
-          <Route path="/cart" element={<CartPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
-    </HashRouter>
+    <ThemeContextProvider>
+      <HashRouter>
+        <Routes>
+          <Route path="/" element={<RootLayout />}>
+            <Route path="/" element={<Navigate to="/products" replace />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/products" element={<ProductsPage />} />
+            <Route path="/cart" element={<CartPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </HashRouter>
+    </ThemeContextProvider>
   );
 }
