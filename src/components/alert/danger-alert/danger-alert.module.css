@@ -1,8 +1,22 @@
-.danger_alert {
+.alert {
   padding: 1rem;
   border-radius: 0.375rem;
 
-  background-color: #2c0b0e;
-  border: 1px solid #842029;
-  color: #ea868f;
+  background-color: var(--alert-danger-light-bg);
+  border: 1px solid var(--alert-danger-light-border-color);
+  color: var(--alert-danger-light-color);
+
+  & a {
+    color: var(--alert-danger-light-link-color);
+  }
+}
+
+body[data-theme='dark'] .alert {
+  background-color: var(--alert-danger-dark-bg);
+  border: 1px solid var(--alert-danger-dark-border-color);
+  color: var(--alert-danger-dark-color);
+
+  & a {
+    color: var(--alert-danger-dark-link-color);
+  }
 }

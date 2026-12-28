@@ -44,6 +44,26 @@
   --btn-danger-hover-color: #fff;
   --btn-danger-hover-bg: #bb2d3b;
   --btn-danger-hover-border-color: #b02a37;
+
+  /* alert-danger */
+  --alert-danger-light-color: #58151c;
+  --alert-danger-light-bg: #f8d7da;
+  --alert-danger-light-border-color: #f1aeb5;
+  --alert-danger-light-link-color: #58151c;
+  --alert-danger-dark-color: #ea868f;
+  --alert-danger-dark-bg: #2c0b0e;
+  --alert-danger-dark-border-color: #842029;
+  --alert-danger-dark-link-color: #ea868f;
+
+  /* alert-info */
+  --alert-info-light-color: #055160;
+  --alert-info-light-bg: #cff4fc;
+  --alert-info-light-border-color: #9eeaf9;
+  --alert-info-light-link-color: #055160;
+  --alert-info-dark-color: #6edff6;
+  --alert-info-dark-bg: #032830;
+  --alert-info-dark-border-color: #087990;
+  --alert-info-dark-link-color: #6edff6;
 }
 
 html {
