@@ -78,12 +78,65 @@ test.describe('mini shop', () => {
     await productsPage.expectStatistics(0, '0.00');
   });
 
+  test('shows an empty cart table', async ({ productsPage, cartPage }) => {
+    await productsPage.header.navLink('Cart').click();
+    await cartPage.expectOpened();
+    await cartPage.expectLoaded();
+    await cartPage.expectItemCount(0);
+  });
+
+  test('lists items added on the products page', async ({ productsPage, cartPage }) => {
+    await productsPage.addButton(FIRST_TITLE).click();
+    await productsPage.plusButton(FIRST_TITLE).click();
+
+    await productsPage.header.navLink('Cart').click();
+    await cartPage.expectOpened();
+    await cartPage.expectItem(FIRST_TITLE, 2, '21.98');
+  });
+
+  test('changes quantity from the cart page and syncs back to products', async ({
+    productsPage,
+    cartPage,
+  }) => {
+    await productsPage.addButton(FIRST_TITLE).click();
+
+    await productsPage.header.navLink('Cart').click();
+    await cartPage.expectOpened();
+
+    await cartPage.plusButton(FIRST_TITLE).click();
+    await cartPage.expectItem(FIRST_TITLE, 2, '21.98');
+
+    await cartPage.header.navLink('Products').click();
+    await productsPage.expectOpened();
+    await productsPage.expectQuantity(FIRST_TITLE, 2);
+  });
+
+  test('removes an item from the cart page', async ({ productsPage, cartPage }) => {
+    await productsPage.addButton(FIRST_TITLE).click();
+    await productsPage.plusButton(FIRST_TITLE).click();
+
+    await productsPage.header.navLink('Cart').click();
+    await cartPage.expectOpened();
+
+    await cartPage.removeButton(FIRST_TITLE).click();
+    await cartPage.expectItemCount(0);
+
+    await cartPage.header.navLink('Products').click();
+    await productsPage.expectOpened();
+    await expect(productsPage.addButton(FIRST_TITLE)).toBeVisible();
+    await productsPage.expectStatistics(0, '0.00');
+  });
+
   test('switches between light and dark themes', async ({ productsPage }) => {
     await productsPage.header.expectTheme('light');
 
     await productsPage.header.setTheme('dark');
     await productsPage.header.expectTheme('dark');
     expect(await productsPage.header.currentTheme()).toBe('dark');
+
+    await productsPage.open();
+    await productsPage.expectOpened();
+    await productsPage.header.expectTheme('dark');
 
     await productsPage.header.setTheme('light');
     await productsPage.header.expectTheme('light');
