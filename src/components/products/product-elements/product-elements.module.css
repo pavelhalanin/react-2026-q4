@@ -1,0 +1,14 @@
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+
+  width: calc(100% - 8px*2);
+  height: calc(100vh - 100px);
+  overflow-y: scroll;
+
+  border: 2px solid var(--site-color);
+  border-radius: 8px;
+  padding: 8px;
+}

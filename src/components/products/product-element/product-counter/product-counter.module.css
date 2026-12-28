@@ -1,0 +1,34 @@
+.wrapper_big_button button {
+  width: 100%;
+  height: 32px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.wrapper {
+  display: flex;
+  padding: 4px 0;
+
+  & > button {
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--site-color);
+    background-color: transparent;
+    color: var(--site-color);
+    border-radius: 50%;
+
+    transition: all 0.5s ease;
+    &:hover {
+      background-color: var(--site-color);
+      color: var(--site-second-color);
+    }
+  }
+
+  & > span {
+    width: calc(100% - 32px * 2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}

@@ -11,6 +11,11 @@ export interface Product {
   };
 }
 
+export interface ProductWithCartInfo {
+  product: Product;
+  count: number;
+}
+
 export const FecthUrl = {
   products: 'https://fakestoreapi.com/products',
 } as const;
