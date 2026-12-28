@@ -1,9 +1,10 @@
-import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { ProductElement } from '@/components/products/product-element/product-element';
-import type { ProductWithCartInfo } from '@/utils/api/products/types';
-import { mockProduct } from '@/store/slices/products/__mocks__/mock-product.mock';
+import { describe, expect, it, vi } from 'vitest';
+
 import { mockPartialProductWithCartInfo } from '@/components/products/product-element/__mocks__/mock-partial-product-with-cart-info.mock';
+import { ProductElement } from '@/components/products/product-element/product-element';
+import { mockProduct } from '@/store/slices/products/__mocks__/mock-product.mock';
+import type { ProductWithCartInfo } from '@/utils/api/products/types';
 
 vi.mock('@/components/products/product-element/product-counter/product-counter', () => ({
   ProductCounter: ({ data }: { data: ProductWithCartInfo }) => (

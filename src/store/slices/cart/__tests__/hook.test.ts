@@ -1,8 +1,9 @@
-import { beforeEach, describe, expect, it } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { mockCartItem } from '@/store/slices/cart/__mocks__/mock-cart-item.mock';
 import { useCart, useCartActions } from '@/store/slices/cart/hook';
 import { useCartStore } from '@/store/slices/cart/use-cart-store';
-import { mockCartItem } from '@/store/slices/cart/__mocks__/mock-cart-item.mock';
 
 describe('cart hooks', () => {
   beforeEach(() => {

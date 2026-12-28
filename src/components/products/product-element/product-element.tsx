@@ -1,8 +1,8 @@
-import type { ProductWithCartInfo } from '@/utils/api/products/types';
 import { ProductCounter } from '@/components/products/product-element/product-counter/product-counter';
+import styles from '@/components/products/product-element/product-element.module.css';
 import { ProductPrice } from '@/components/products/product-element/product-price/product-price';
 import { ProductRating } from '@/components/products/product-element/product-rating/product-rating';
-import styles from '@/components/products/product-element/product-element.module.css';
+import type { ProductWithCartInfo } from '@/utils/api/products/types';
 
 interface ProductElementProps {
   data: ProductWithCartInfo;

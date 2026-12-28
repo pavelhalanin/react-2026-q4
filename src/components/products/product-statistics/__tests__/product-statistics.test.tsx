@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react';
+
+import { mockCart } from '@/components/products/product-statistics/__mocks__/mock-cart.mock';
 import { ProductStatistics } from '@/components/products/product-statistics/product-statistics';
 import { mockCartItem } from '@/utils/cart/__mocks__/mock-cart-item.mock';
-import { mockCart } from '@/components/products/product-statistics/__mocks__/mock-cart.mock';
 
 vi.mock('@/store/slices/cart/hook', () => ({
   useCart: vi.fn(),

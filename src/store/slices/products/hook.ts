@@ -1,7 +1,8 @@
 import { useShallow } from 'zustand/shallow';
+
 import { productsActionsSelector, prouctsAllSelectors } from '@/store/slices/products/selectors';
-import { useProductsStore } from '@/store/slices/products/use-products-store';
 import type { ProductsSlice } from '@/store/slices/products/types';
+import { useProductsStore } from '@/store/slices/products/use-products-store';
 
 export const useProductsAll = (): {
   isLoading: ProductsSlice['products']['isLoading'];

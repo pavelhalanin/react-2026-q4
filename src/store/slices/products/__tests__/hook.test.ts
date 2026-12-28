@@ -1,5 +1,6 @@
-import { beforeEach, describe, expect, it } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { useProductsAll, useProductsActions } from '@/store/slices/products/hook';
 import { useProductsStore } from '@/store/slices/products/use-products-store';
 

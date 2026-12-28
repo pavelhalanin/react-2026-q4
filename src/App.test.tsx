@@ -1,5 +1,6 @@
-import { describe, it, expect, vi } from 'vitest';
 import { screen } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
+
 import { mockRenderAppAt } from '@/__mocks__/mock-render-app-at.mock';
 
 vi.mock('./layout/root-layout/root-layout', async () => {

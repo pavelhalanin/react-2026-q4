@@ -1,9 +1,10 @@
-import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import type { PropsWithChildren } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+
+import { mockSetProductsState } from '@/components/products/__mocks__/mock-set-products-state.mock';
 import { Products } from '@/components/products/products';
 import { mockProduct } from '@/store/slices/products/__mocks__/mock-product.mock';
-import { mockSetProductsState } from '@/components/products/__mocks__/mock-set-products-state.mock';
-import type { PropsWithChildren } from 'react';
 
 vi.mock('@/components/products/product-elements/product-elements', () => ({
   ProductElements: () => <div data-testid="product-elements" />,

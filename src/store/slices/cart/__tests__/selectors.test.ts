@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { cartSelector, cartActionsSelector } from '@/store/slices/cart/selectors';
-import { mockCartState } from '@/store/slices/cart/__mocks__/mock-cart-state.mock';
+
 import { mockCartItem } from '@/store/slices/cart/__mocks__/mock-cart-item.mock';
+import { mockCartState } from '@/store/slices/cart/__mocks__/mock-cart-state.mock';
+import { cartSelector, cartActionsSelector } from '@/store/slices/cart/selectors';
 
 describe('cart selectors', () => {
   it('cartSelector returns cart from state', () => {

@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+
 import { ProductRating } from '@/components/products/product-element/product-rating/product-rating';
 
 describe('ProductRating', () => {

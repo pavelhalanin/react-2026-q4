@@ -1,6 +1,6 @@
-import { countMinus } from '@/utils/cart/count-minus';
 import type { CartSliceGet, CartSliceSet } from '@/store/slices/cart/types';
 import type { Product } from '@/utils/api/products/types';
+import { countMinus } from '@/utils/cart/count-minus';
 
 export const methodCartMinusCount = (product: Product, get: CartSliceGet, set: CartSliceSet) => {
   const array = get().cart;

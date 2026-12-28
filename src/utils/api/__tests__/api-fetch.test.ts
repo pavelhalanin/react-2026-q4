@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { HttpStatus } from '@/utils/api/types';
+
 import { apiFetch } from '@/utils/api/api-fetch';
+import { HttpStatus } from '@/utils/api/types';
 
 describe('apiFetch', () => {
   beforeEach(() => {

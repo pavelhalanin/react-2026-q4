@@ -1,5 +1,6 @@
-import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
+import { describe, it, expect, afterEach } from 'vitest';
+
 import { InfoAlert } from '@/components/alert/info-alert/info-alert';
 
 describe('InfoAlert', () => {

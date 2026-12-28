@@ -1,8 +1,9 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { ProductCounter } from '@/components/products/product-element/product-counter/product-counter';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
 import { mockProductWithCartInfo } from '@/components/products/product-element/product-counter/__mocks__/mock-product-with-cart-info.mock';
+import { ProductCounter } from '@/components/products/product-element/product-counter/product-counter';
 
 const mockMinusCount = vi.fn();
 const mockPlusCount = vi.fn();

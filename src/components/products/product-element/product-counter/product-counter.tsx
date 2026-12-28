@@ -1,6 +1,6 @@
+import styles from '@/components/products/product-element/product-counter/product-counter.module.css';
 import { useCartActions } from '@/store/slices/cart/hook';
 import type { ProductWithCartInfo } from '@/utils/api/products/types';
-import styles from '@/components/products/product-element/product-counter/product-counter.module.css';
 
 interface ProductCounterProps {
   data: ProductWithCartInfo;

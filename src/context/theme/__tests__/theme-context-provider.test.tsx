@@ -1,7 +1,8 @@
-import { describe, it, expect } from 'vitest';
 import { render, screen, act } from '@testing-library/react';
-import { ThemeContextProvider } from '@/context/theme/theme-context-provider';
+import { describe, it, expect } from 'vitest';
+
 import { ThemeTestComponent } from '@/context/theme/__mocks__/theme-test-component.mock';
+import { ThemeContextProvider } from '@/context/theme/theme-context-provider';
 
 describe('ThemeContextProvider', () => {
   it('setThemeState changes the theme', () => {

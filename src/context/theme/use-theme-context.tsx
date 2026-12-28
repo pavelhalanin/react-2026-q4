@@ -1,6 +1,7 @@
+import { useContext } from 'react';
+
 import { ThemeContext } from '@/context/theme/theme-context';
 import type { ThemeContextValue } from '@/context/theme/types';
-import { useContext } from 'react';
 
 export const useThemeContext = (): ThemeContextValue => {
   const context = useContext(ThemeContext);

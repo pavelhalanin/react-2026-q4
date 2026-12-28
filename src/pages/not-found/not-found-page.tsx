@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom';
+
 import { CartSvg } from '@/icons/cart-svg';
 import styles from '@/pages/not-found/not-found-page.module.css';
-import { Link } from 'react-router-dom';
 
 export const NotFoundPage = () => {
   return (

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { mockCartItem } from '@/store/slices/cart/__mocks__/mock-cart-item.mock';
 import { mockProduct } from '@/store/slices/products/__mocks__/mock-product.mock';
 import { getProductsWithCartInfo } from '@/utils/api/products/get-products-with-cart-info';

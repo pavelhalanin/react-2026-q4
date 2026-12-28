@@ -1,8 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+
 import { ProductElements } from '@/components/products/product-elements/product-elements';
-import { useProductsStore } from '@/store/slices/products/use-products-store';
 import { mockProduct } from '@/store/slices/products/__mocks__/mock-product.mock';
+import { useProductsStore } from '@/store/slices/products/use-products-store';
 
 vi.mock('@/components/products/product-element/product-element', () => ({
   ProductElement: ({ data }: { data: { product: { id: number }; count: number } }) => (

@@ -1,6 +1,7 @@
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { RootLayout } from '@/layout/root-layout/root-layout';
 import { render } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+
+import { RootLayout } from '@/layout/root-layout/root-layout';
 
 interface MockRenderLayoutOptions {
   initialEntries?: string[];

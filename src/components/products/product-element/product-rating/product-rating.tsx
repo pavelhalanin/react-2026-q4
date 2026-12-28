@@ -1,5 +1,5 @@
-import { StarSvg } from '@/icons/star-svg';
 import styles from '@/components/products/product-element/product-rating/product-rating.module.css';
+import { StarSvg } from '@/icons/star-svg';
 
 interface ProductRatingProps {
   rating: number;

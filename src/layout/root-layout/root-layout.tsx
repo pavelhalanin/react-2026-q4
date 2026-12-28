@@ -1,6 +1,7 @@
+import { Outlet, useLocation } from 'react-router-dom';
+
 import { Header } from '@/components/header/header';
 import { ProductStatistics } from '@/components/products/product-statistics/product-statistics';
-import { Outlet, useLocation } from 'react-router-dom';
 import styles from '@/layout/root-layout/root-layout.module.css';
 
 export const RootLayout = () => {

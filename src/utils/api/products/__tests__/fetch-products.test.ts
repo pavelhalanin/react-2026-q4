@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+
 import { apiFetch } from '@/utils/api/api-fetch';
 import { fetchProducts } from '@/utils/api/products/fetch-products';
 import { FecthUrl, type FetchProductsResponse } from '@/utils/api/products/types';

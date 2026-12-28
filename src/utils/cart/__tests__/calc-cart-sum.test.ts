@@ -1,5 +1,5 @@
-import { calcCartSum } from '@/utils/cart/calc-cart-sum';
 import { mockCartItem } from '@/utils/cart/__mocks__/mock-cart-item.mock';
+import { calcCartSum } from '@/utils/cart/calc-cart-sum';
 
 describe('calcCartSum', () => {
   it('should return 0 for an empty cart', () => {

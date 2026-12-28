@@ -1,10 +1,11 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+
+import { ThemeContextProvider } from '@/context/theme/theme-context-provider';
 import { RootLayout } from '@/layout/root-layout/root-layout';
 import { AboutPage } from '@/pages/about/about-page';
-import { ProductsPage } from '@/pages/products/products-page';
 import { CartPage } from '@/pages/cart/cart-page';
 import { NotFoundPage } from '@/pages/not-found/not-found-page';
-import { ThemeContextProvider } from '@/context/theme/theme-context-provider';
+import { ProductsPage } from '@/pages/products/products-page';
 import '@/App.css';
 
 /**

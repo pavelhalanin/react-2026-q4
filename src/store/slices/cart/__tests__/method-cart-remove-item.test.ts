@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { CartSliceSet } from '@/store/slices/cart/types';
-import { mockCartState } from '@/store/slices/cart/__mocks__/mock-cart-state.mock';
+
 import { mockCartItem } from '@/store/slices/cart/__mocks__/mock-cart-item.mock';
+import { mockCartState } from '@/store/slices/cart/__mocks__/mock-cart-state.mock';
 import { methodCartRemoveItem } from '@/store/slices/cart/actions/method-cart-remove-item';
+import type { CartSliceSet } from '@/store/slices/cart/types';
 
 describe('methodCartRemoveItem', () => {
   it('removes item by id', () => {

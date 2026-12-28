@@ -1,7 +1,9 @@
+import { useEffect } from 'react';
+
 import { useThemeContext } from '@/context/theme/use-theme-context';
 import { MoonSvg } from '@/icons/moon';
 import { SunSvg } from '@/icons/sun';
-import { useEffect } from 'react';
+
 import styles from './theme-toggle.module.css';
 
 export const ThemeToggle = () => {

@@ -1,7 +1,7 @@
-import { useProductsAll } from '@/store/slices/products/hook';
 import { DangerAlert } from '@/components/alert/danger-alert/danger-alert';
 import { InfoAlert } from '@/components/alert/info-alert/info-alert';
 import { ProductElements } from '@/components/products/product-elements/product-elements';
+import { useProductsAll } from '@/store/slices/products/hook';
 
 export const Products = () => {
   const { data, error, isLoading } = useProductsAll();

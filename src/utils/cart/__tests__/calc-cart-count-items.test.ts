@@ -1,5 +1,5 @@
-import { calcCartCountItems } from '@/utils/cart/calc-cart-count-items';
 import { mockCartItem } from '@/utils/cart/__mocks__/mock-cart-item.mock';
+import { calcCartCountItems } from '@/utils/cart/calc-cart-count-items';
 
 describe('calcCartCountItems', () => {
   it('should return 0 for an empty cart', () => {
