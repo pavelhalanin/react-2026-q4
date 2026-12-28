@@ -8,7 +8,7 @@ export const ProductsPage = () => {
 
   useEffect(() => {
     fetchProducts();
-  }, []);
+  }, [fetchProducts]);
 
   return <Products />;
 };
