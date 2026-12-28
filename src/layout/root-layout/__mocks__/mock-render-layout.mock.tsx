@@ -2,12 +2,19 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { RootLayout } from '@/layout/root-layout/root-layout';
 import { render } from '@testing-library/react';
 
-export const mockRenderLayout = () =>
+interface MockRenderLayoutOptions {
+  initialEntries?: string[];
+}
+
+export const mockRenderLayout = ({ initialEntries = ['/'] }: MockRenderLayoutOptions = {}) =>
   render(
-    <MemoryRouter initialEntries={['/']}>
+    <MemoryRouter initialEntries={initialEntries}>
       <Routes>
         <Route path="/" element={<RootLayout />}>
           <Route index element={<div data-testid="child" />} />
+          <Route path="products" element={<div data-testid="child" />} />
+          <Route path="products/:id" element={<div data-testid="child" />} />
+          <Route path="*" element={<div data-testid="child" />} />
         </Route>
       </Routes>
     </MemoryRouter>,
