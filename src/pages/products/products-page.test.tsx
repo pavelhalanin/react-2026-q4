@@ -1,11 +1,33 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { ProductsPage } from '@/pages/products/products-page';
 
+vi.mock('@/components/products/products', () => ({
+  Products: () => <div data-testid="products" />,
+}));
+
+const mockFetchProducts = vi.fn();
+
+vi.mock('@/store/slices/products/hook', () => ({
+  useProductsActions: () => ({
+    fetchProducts: mockFetchProducts,
+  }),
+}));
+
 describe('ProductsPage', () => {
-  it('renders page content', () => {
+  beforeEach(() => {
+    mockFetchProducts.mockReset();
+  });
+
+  it('renders Products component', () => {
     render(<ProductsPage />);
 
-    expect(screen.getByText('products page')).toBeInTheDocument();
+    expect(screen.getByTestId('products')).toBeInTheDocument();
+  });
+
+  it('calls fetchProducts on mount', () => {
+    render(<ProductsPage />);
+
+    expect(mockFetchProducts).toHaveBeenCalledTimes(1);
   });
 });
